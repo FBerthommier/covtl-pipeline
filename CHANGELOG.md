@@ -3,6 +3,31 @@
 All notable changes to this package are documented here.
 Format: Keep a Changelog — https://keepachangelog.com/
 
+## [Unreleased — next release wave: GitHub > TestPyPI > PyPI]
+
+### Fixed
+
+- Speaker registry: `jd3_constants.py` (the registry's jd3 constants
+  source) had drifted from the shipped default `core/constants.py` —
+  it still carried the palatal `'j'` entry (1.22, 1°) removed by the
+  FIX-2 audit (2026-09-17, shadowed duplicate key) plus older Glide
+  comments. Because the wheel installs `core/constants.py` verbatim,
+  every FRESH `pip install covtl-synth` reported
+  `!! CONSTANTS INCONSISTENCY (constants.py 8bebcd77ad38 != active
+  speaker source 5998296f09c8) — rerun install_speaker.py` although
+  the effective synthesis was unchanged (the stale `'j'` was shadowed
+  by the Glides entry in both files). `jd3_constants.py` is now
+  canonically identical to the shipped default (canonical hash
+  8bebcd77ad38): palatal `'j'` entry removed (NB comment kept), Glide
+  comments re-aligned, `registry.json` hashes
+  (`jd3.constants_sha256`, `_meta.jd3_constants_reference_sha256`)
+  regenerated (60345bdd009b0195…), `_meta.note` updated.
+  `test_speaker_registry.JD3_CONSTANTS_HASH_PREFIX` re-pinned.
+  No synthesis change: 106 targeted tests pass (registry, resolution,
+  version coherence, notation, sampa guard, schwa waypoint,
+  trajectory, glottal classification). **To ship in the next
+  TestPyPI → PyPI wave** so fresh installs are clean.
+
 ## [1.2.4] - 2026-11-26
 
 ### Changed
