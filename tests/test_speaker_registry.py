@@ -72,6 +72,19 @@ class TestRegistry:
         assert sr.get_entry('jd3')['constants_sha256'] \
             .startswith(JD3_CONSTANTS_HASH_PREFIX)
 
+    def test_jd3_source_matches_shipped_default(self):
+        # Guard added 2026-12-04 after the FIX-2 drift incident: the
+        # registry's jd3 constants source had silently diverged from the
+        # shipped default core/constants.py (stale palatal 'j' entry,
+        # shadowed duplicate — no audio/test signal, invisible in the
+        # editable-install workflow) until the first fresh wheel
+        # install printed CONSTANTS INCONSISTENCY. Canonical equality
+        # is what announce()/constants_coherent() actually compares,
+        # so any future edit to one file without the other MUST fail
+        # here and block the release.
+        assert sr.canonical_hash12(sr.REGISTRY_DIR / 'jd3_constants.py') \
+            == sr.canonical_hash12(sr._PKG_ROOT / 'core' / 'constants.py')
+
     def test_jd3_f0_is_102_216(self):
         assert sr.get_entry('jd3')['f0_default'] == pytest.approx(102.216)
 

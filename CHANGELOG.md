@@ -23,6 +23,12 @@ Format: Keep a Changelog — https://keepachangelog.com/
   (`jd3.constants_sha256`, `_meta.jd3_constants_reference_sha256`)
   regenerated (60345bdd009b0195…), `_meta.note` updated.
   `test_speaker_registry.JD3_CONSTANTS_HASH_PREFIX` re-pinned.
+  **New guard:** `test_jd3_source_matches_shipped_default` asserts
+  canonical equality between the registry's jd3 source and the
+  shipped `core/constants.py` — the missing sensor that let the
+  FIX-2 drift stay silent for 2026-09-17 → 2026-12-04; any future
+  edit to one file without the other now fails CI and blocks the
+  release.
   No synthesis change: 106 targeted tests pass (registry, resolution,
   version coherence, notation, sampa guard, schwa waypoint,
   trajectory, glottal classification). **To ship in the next
