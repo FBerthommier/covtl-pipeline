@@ -89,6 +89,8 @@ TRACT_PARAM_NAMES: Tuple[str, ...] = (
 # Indices of the extension parameters (not handled by COVTL)
 IDX_VS = 6   # Velum shape
 IDX_VO = 7   # Velum opening
+IDX_TRX = 14 # Tongue root (horz.) — left to VTL auto (AUTO_PARAMS)
+IDX_TRY = 15 # Tongue root (vert.) — left to VTL auto (AUTO_PARAMS)
 IDX_TS3 = 18 # Tongue side 3 (mode)
 
 # Tract parameters handled by COVTL (all except VS, VO, and auto TRX/TRY)

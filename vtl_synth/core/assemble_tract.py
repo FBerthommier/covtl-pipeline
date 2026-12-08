@@ -31,6 +31,7 @@ Source: rapport_vecteur_VTL_400Hz.pdf, §5
 
 from __future__ import annotations
 
+import logging
 import numpy as np
 from typing import Dict, List, Optional, Tuple, Union
 
@@ -296,7 +297,11 @@ class AssembleTract:
             # Additive override: TS3_final = TS3_covtl + TS3_ortho
             full_tract_100[:, IDX_TS3] += ts3_ortho
 
-        # TRX(14), TRY(15): leave at 0 (VTL auto)
+        # TRX(14), TRY(15): leave at 0 in the assembled arrays (VTL auto,
+        # AUTO_PARAMS).  The EFFECTIVE root values are injected only at
+        # write time (write_tract_file -> root_auto.effective_root_tract)
+        # — the audio path and the regression baselines hash these
+        # arrays, they must keep the historical zeros.
         full_tract_100[:, 14] = 0.0
         full_tract_100[:, 15] = 0.0
 
@@ -486,6 +491,21 @@ class AssembleTract:
           # ---
           {values per frame}
 
+        TRX/TRY — tongue root trace (fix 2026-12-08, « audit TRX/TRY »):
+          the input array keeps the COVTL convention (TRX = TRY = 0,
+          AUTO_PARAMS) so that the audio path and the regression
+          baselines are untouched.  At write time only, when the ACTIVE
+          speaker has ``<root automatic_calc="1"/>``, the effective root
+          positions (post automatic calculation, post restriction) are
+          injected into the columns TRX/TRY via
+          ``root_auto.effective_root_tract()`` — the written file then
+          shows the root that VTL actually uses.  This is replay-neutral
+          for auto-ON speakers (VTL overrides the input root) and a
+          no-op for auto-OFF speakers (m01/w02 keep the calibrated
+          frozen root, columns 0).  Any trust issue (no wheel, wheel
+          speaker != active speaker) degrades to the legacy flat zeros
+          with a logged warning — never a failed synthesis.
+
         Parameters
         ----------
         tract : np.ndarray, shape (T, 19)
@@ -495,6 +515,10 @@ class AssembleTract:
         sr : int
             Sampling frequency.
         """
+        from vtl_synth.core.root_auto import effective_root_tract
+
+        tract, root_status = effective_root_tract(tract)
+        logging.getLogger(__name__).info('root_auto: %s', root_status)
         n_frames = tract.shape[0]
         n_tract = tract.shape[1]
         n_glottis = glottis.shape[1]

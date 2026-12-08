@@ -138,3 +138,44 @@ legacy direct arc). The registry hashes of the touched speaker
 constants were regenerated (jd3 `eb3637c3…`, s1 `65ccd435…`,
 s2 `f590d9ca…`); baselines stayed green without regeneration (no
 corpus phrase contains '@' or an intra-word closing VV pair).
+
+## 7. Racine de langue TRX/TRY : convention, trace et recalibration
+(audit 2026-12-08)
+
+**Convention.** The COVTL core never drives the tongue root:
+`AUTO_PARAMS = ('TRX', 'TRY')` (constants.py) — the assembled tract
+arrays carry `TRX = TRY = 0` and VocalTractLab positions the root
+itself when the ACTIVE speaker has `<root automatic_calc="1"/>` (VTL
+source, VocalTract.cpp:3803-3824: `TRX = trx_slope·|C−H| +
+trx_intercept`, `TRY = try_slope·TCX + try_intercept`, with C = tongue
+body center, H = hyoid; the input values are then IGNORED).
+
+**Per-speaker switch state (measured, phrase « This was easy for us »).**
+
+| speaker | automatic_calc | effective root |
+|---|---|---|
+| jd3 | 1 | auto (follows the tongue body; jd3.speaker is byte-identical to the TUD-STKS development speaker) |
+| s1 | 1 | auto |
+| s2 | 1 | auto |
+| m01 | 0 | frozen at neutral (input 0/0) — calibrated choice, D25 |
+| w02 | 0 | frozen at neutral (input 0/0) — calibrated choice, D25 |
+
+**Effective-root trace (fix 2026-12-08).** The written `.tract` now
+carries the EFFECTIVE root positions for auto-ON speakers (injected at
+write time by `root_auto.effective_root_tract` via
+`vtlInputTractToLimitedTract`, replay-neutral: VTL overrides the
+input root), and keeps the historical zeros for m01/w02. The CLI
+summary prints the status on the `racine` line. Any trust issue (no
+wheel, wheel speaker != active speaker) degrades to the legacy zeros
+with a warning — never a failed synthesis. The assembled arrays —
+audio path and regression baselines — are untouched.
+
+**m01/w02 recalibration campaign.** Enabling the automatic root for
+m01/w02 is NOT a config flip: their vowel targets were calibrated
+in situ with the frozen root (D25). Measured impact of a naive
+activation (audit 2026-12-08): ΔF2 median on the 12 reference vowels,
+RMSE audio 8-9 % on the test phrase. The campaign protocol — visit of
+the five speakers + ON/OFF trial on m01/w02 with closure and formant
+gates — is implemented by
+`scripts/root_auto/campagne_recalibration.py`; its report is the
+prerequisite of any decision.

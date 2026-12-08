@@ -66,6 +66,8 @@ TRACT_PARAM_NAMES: Tuple[str, ...] = (
 
 IDX_VS = 6
 IDX_VO = 7
+IDX_TRX = 14 # Tongue root (horz.) — left to VTL auto (AUTO_PARAMS)
+IDX_TRY = 15 # Tongue root (vert.) — left to VTL auto (AUTO_PARAMS)
 IDX_TS3 = 18
 
 COVTL_PARAMS: Tuple[str, ...] = (

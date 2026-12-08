@@ -32,9 +32,14 @@ Layers driven by the registry:
     DLL at import time with ``site-packages/vocaltractlab_cython/
     resources/JD3.speaker``.  The installer swaps that shared resource
     (with backup/restore); the swap takes effect in the **next** process.
-    The installed wheel (0.0.13, last cp39 build) exposes neither
-    ``load_speaker`` nor ``vtlInitialize``/``vtlClose`` on
-    ``VocalTractLabApi``, so no hot reload is possible — see
+    Note (audit TRX/TRY, 2026-12-08): the historical statement « the
+    installed wheel (0.0.13, last cp39 build) exposes neither
+    load_speaker nor vtlInitialize/vtlClose » is obsolete — wheels
+    0.0.16+ (up to 0.0.17, cp312, API 2.4.2) expose the semi-private
+    ``VocalTractLabApi._initialize/_close`` (explicit speaker reload)
+    and ``calculate_tongueroot_automatically`` (runtime tongue-root
+    switch, used by ``root_auto.py``); hot reload of the installed
+    resource still requires a new process — see
     :func:`wheel_speaker_name` for how the announcement detects the
     resource content instead.
 

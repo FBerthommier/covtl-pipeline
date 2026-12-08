@@ -207,6 +207,10 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f'  tract     : {result.tract_path} '
           f'({result.n_frames} frames @400 Hz)')
     print(f'  wav       : {result.wav_path} ({result.duration_s:.2f} s)')
+    # Root trace status (fix 2026-12-08): what the .tract carries for
+    # the tongue root — effective values (auto-ON speaker) or zeros.
+    from vtl_synth.core import root_auto
+    print(f'  racine    : {root_auto.LAST_STATUS or root_auto.STATUS_OFF}')
     if getattr(result, 'polar_path', None) is not None:
         print(f'  polar     : {result.polar_path}')
     if result.mp4_path is not None:

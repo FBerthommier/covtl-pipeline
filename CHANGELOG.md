@@ -7,6 +7,33 @@ Format: Keep a Changelog — https://keepachangelog.com/
 
 ### Fixed
 
+- Tongue-root trace (audit TRX/TRY, 2026-12-08): the written `.tract`
+  files kept `TRX = TRY = 0` for every speaker — correct for the
+  assembled arrays (the COVTL core delegates the root to VTL,
+  `AUTO_PARAMS`) but misleading as a TRACE: for auto-ON speakers
+  (jd3/s1/s2, `<root automatic_calc="1"/>`) VTL recomputes the root
+  on every frame and the flat columns read as « the root never
+  moves », while for m01/w02 (`automatic_calc="0"`) the root is
+  genuinely frozen at the neutral position (calibrated choice, D25 —
+  unchanged by this fix). `write_tract_file` now injects the
+  EFFECTIVE root positions (post automatic calculation, post
+  restriction, via `vtlInputTractToLimitedTract` — new module
+  `vtl_synth/core/root_auto.py`) for auto-ON speakers only; the CLI
+  `run` summary prints the status on a new `racine` line.
+  Non-regression guarantees (tests/test_root_auto.py, 17 tests):
+  the assembled arrays keep the historical zeros (audio path and
+  regression baselines hash the arrays, not the file — baselines
+  stay green WITHOUT regeneration), the written values are
+  replay-neutral (under auto-ON the DLL ignores the input root:
+  bit-identical `synth_block` output), auto-OFF speakers keep the
+  legacy zeros, and any trust issue (wheel unavailable, wheel
+  speaker != registry active speaker after an interrupted
+  install_speaker.py) degrades to the legacy zeros with a logged
+  warning. Docs: docs/SPEAKERS.md §7 (convention + per-speaker
+  switch state + recalibration policy); the m01/w02 activation
+  decision requires the campaign protocol
+  `scripts/root_auto/campagne_recalibration.py` (visit of the five
+  speakers + ON/OFF trial with closure/formant gates, JSON report).
 - Speaker registry: `jd3_constants.py` (the registry's jd3 constants
   source) had drifted from the shipped default `core/constants.py` —
   it still carried the palatal `'j'` entry (1.22, 1°) removed by the
