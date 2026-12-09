@@ -943,7 +943,20 @@ def build_phrase_tract(
     ts3_ortho = None
     vs_ortho = None
 
-    if use_orthogonal and os.path.exists(speaker_file):
+    # Arm A (ts_activation='selector'): the additive TS3_ortho channel
+    # is DISABLED — one mechanism per channel (the selector tuples own
+    # the TS channels during the consonantal arcs). VS_ortho (velum
+    # shape) is unrelated to the TS experiment and stays active in all
+    # policies.
+    from vtl_synth.core.constants import resolve_ts_activation as _resolve_ts
+    _ts_policy = _resolve_ts()
+    # OrthogonalBranch keeps running in every policy — VS_ortho (velum
+    # shape) is unrelated to the TS experiment. Only its TS3_ortho
+    # output (the additive double deck, Remark 5) is dropped when the
+    # policy is not 'legacy'.
+    _use_ortho_branch = use_orthogonal and os.path.exists(speaker_file)
+
+    if _use_ortho_branch:
         try:
             ortho_branch = OrthogonalBranch(speaker_file=speaker_file)
 
@@ -959,8 +972,11 @@ def build_phrase_tract(
                 segment_durations_ms=segment_durations,
             )
 
-            ts3_ortho = ortho_data.get('TS3_ortho')
             vs_ortho = ortho_data.get('VS_ortho')
+            # TS3_ortho (additive double deck, Remark 5) only under
+            # legacy — one mechanism per channel under 'selector'.
+            ts3_ortho = ortho_data.get('TS3_ortho') \
+                if _ts_policy == 'legacy' else None
 
             if verbose:
                 print(f'[build_phrase_tract] OrthogonalBranch: '

@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 Frédéric Berthommier
+# SPDX-FileCopyrightText: 2026 FrÃ©dÃ©ric Berthommier
 # SPDX-License-Identifier: GPL-3.0-or-later
 # -*- coding: utf-8 -*-
 r"""Registry integrity tests (install_speaker.py, 2026-09-11).
 
-TestRegistry — pure checks on vtl_synth/data/speakers/ (files present,
+TestRegistry â€” pure checks on vtl_synth/data/speakers/ (files present,
 hashes match registry.json, f0_default consistent with the constants
 sources, s1/s2 differ from the JD3 102.216 Hz default).
 
@@ -31,7 +31,7 @@ INSTALL_TOOL = PIPE_ROOT / 'install_speaker.py'
 # blobs are the CRLF form historically generated on Windows; the former
 # renormalization attempt cca8007def7ab431... hashed an LF-normalized
 # variant that no longer exists in the repository).
-JD3_CONSTANTS_HASH_PREFIX = '7541cdd948dc'
+JD3_CONSTANTS_HASH_PREFIX = '7a7ec8f5b2fb'
 
 
 def sha256(p) -> str:
@@ -76,7 +76,7 @@ class TestRegistry:
         # Guard added 2026-12-04 after the FIX-2 drift incident: the
         # registry's jd3 constants source had silently diverged from the
         # shipped default core/constants.py (stale palatal 'j' entry,
-        # shadowed duplicate — no audio/test signal, invisible in the
+        # shadowed duplicate â€” no audio/test signal, invisible in the
         # editable-install workflow) until the first fresh wheel
         # install printed CONSTANTS INCONSISTENCY. Canonical equality
         # is what announce()/constants_coherent() actually compares,

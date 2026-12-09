@@ -189,6 +189,11 @@ class AssembleTract:
           7. glottis[rel_amp] = from E(t)
         Then upsample from sr_in → sr_out (100 → 400 Hz).
 
+        Arm A (ts_activation='selector'): the additive TS3_ortho channel
+        is not produced upstream (build_phrase_tract drops it), so step
+        3 is inert — the selector tuples own TS3 during the consonantal
+        arcs, one mechanism per channel.
+
         Parameters
         ----------
         tract_frames : np.ndarray, shape (T_in, N_covtl)

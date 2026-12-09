@@ -560,12 +560,61 @@ def _selector_indices(key: str, theta_ctx: float) -> list:
     from .projection import get_selector_list
     sel = get_selector_list(key, theta_ctx)
     if not sel:
+        sel = []
+    # Arm A (ts_activation='selector'): append the TS channels governed
+    # by the class to the consonant selector — the canonical selectors
+    # TS_SELECTOR_TARGETS carry (c1=class value, c0=0, c2=0), so the
+    # owned endpoints project to the class constant (context-invariant
+    # by construction). Nasals with an empty base selector still get
+    # their TS3 entry (e.g. /n/ → TS3 = 0.0).
+    from .constants import resolve_ts_activation, TS_SELECTOR_TARGETS
+    if resolve_ts_activation() == 'selector':
+        for pname in TS_SELECTOR_TARGETS.get(key, {}):
+            if pname in COVTL_PARAMS and pname not in sel:
+                sel = list(sel) + [pname]
+    if not sel:
         return []
     idx = []
     for name in sel:
         if name in COVTL_PARAMS:
             idx.append(COVTL_PARAMS.index(name))
     return idx
+
+
+def _ts_selector_overlay(key: str) -> dict:
+    """Arm A: {param index: (c1, c0, c2)} canonical tuples for key.
+
+    Empty dict under 'legacy' or when the key has no
+    TS_SELECTOR_TARGETS entry — the projection then uses the plain
+    CO_VTL background.
+    """
+    from .constants import (COVTL_PARAMS, resolve_ts_activation,
+                            TS_SELECTOR_TARGETS)
+    if resolve_ts_activation() != 'selector':
+        return {}
+    out = {}
+    for pname, tup in TS_SELECTOR_TARGETS.get(key, {}).items():
+        if pname in COVTL_PARAMS:
+            out[COVTL_PARAMS.index(pname)] = tuple(tup)
+    return out
+
+
+def _compute_P_consonant(key: str, rho: float, theta: float) -> np.ndarray:
+    """compute_P with the arm-A TS selector overlay for `key`.
+
+    The TS channels owned by the class selector are projected with
+    their canonical tuple (c1, c0, c2): since c0 = 0, the arc term
+    vanishes and the projected value is the constant c1 for ANY
+    (rho, theta) — the contextual invariance of the reference engine,
+    expressed in the canonical COVTL reading.
+    """
+    P = compute_P(rho, theta)
+    overlay = _ts_selector_overlay(key)
+    if overlay:
+        P = P.copy()
+        for pidx, (c1, _c0, _c2) in overlay.items():
+            P[pidx] = c1
+    return P
 
 
 def _c_target(key: str, theta_ctx: float) -> tuple[float, float]:
@@ -895,11 +944,13 @@ def build_cluster_pval(anchor_dep, anchor_arr, consonants, T, nu, K,
             compute_P(*anchor_dep)
         arr_v = bg[min((k + 1) * T, Dtot - 1)].copy()
         if dep_owner is not None:
-            dep_full = compute_P(*pts[dep_owner])
+            dep_full = _compute_P_consonant(
+                consonants[dep_owner].key, *pts[dep_owner])
             for p in owned[dep_owner]:
                 dep_v[p] = dep_full[p]
         if arr_owner is not None:
-            arr_full = compute_P(*pts[arr_owner])
+            arr_full = _compute_P_consonant(
+                consonants[arr_owner].key, *pts[arr_owner])
             for p in owned[arr_owner]:
                 arr_v[p] = arr_full[p]
         th1 = np.linspace(-np.pi, 0, T + 1)
