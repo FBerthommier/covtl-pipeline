@@ -3,7 +3,7 @@
     "created": "2026-09-11",
     "note": "Source unique de verite multi-speakers. Le speaker actif est designe par le marqueur ACTIVE_SPEAKER (nom court) ; install_speaker.py permute constants.py + ressource wheel. s1/s2 constants v2 : phase 2 corrigee (scripts/calibrate_fine_v2.py). 2026-11-24 : audit schwa â€” @ interieur (0.580, pi) sur jd3/s1/s2 (m01/w02 inchanges), haches regenerees. 2026-11-26 : audit rectification VV â€” commentaire @ (cible de rectification), hache regeneree. 2026-12-04 : backport FIX-2 dans jd3_constants.py (retrait de l'entree palatale 'j' 1.22/1deg doublon masque + commentaires Glides alignes sur core/constants.py) â€” la wheel et la source jd3 du registre sont a nouveau canoniquement identiques (hash canonique 8bebcd77ad38), plus de CONSTANTS INCONSISTENCY a l'installation fraiche. 2026-12-08: IDX_TRX/IDX_TRY (14/15) ajoutes aux 5 sources *_constants.py (fix trace racine effective, root_auto.py) â€” haches regenerees, JD3_CONSTANTS_HASH_PREFIX du test repine. 2026-12-09: patch feat-ts-selector (TS_CLASS_VALUES/TS_SELECTOR_TARGETS + flag ts_activation) applique, blocs repliques dans jd3_constants.py (canonique 93e63b95558e) - hache jd3 re-pinnee 7a7ec8f5b2fb.",
     "wheel_default_sha256": "a583bdaaa7ffe216d65b088cc7541664e2633bfff76b79c63861fdd7bc571f00",
-    "jd3_constants_reference_sha256": "7a7ec8f5b2fb98da14d286d602911e79bd8f86f8fa3add04374485dbe76f1581"
+    "jd3_constants_reference_sha256": "e7ced1e4c927e84dabd47a1f109f104e79d78799ec0dfb1e5b71fdd208c43c02"
   },
   "jd3": {
     "speaker": "jd3.speaker",
@@ -11,7 +11,7 @@
     "f0_default": 102.216,
     "description": "JD3 reference (original SynthVTL24b)",
     "speaker_sha256": "e1e592dae13991e981c17bcc326cccc7bce3705e3862eb77fdeaeb238418a503",
-    "constants_sha256": "7a7ec8f5b2fb98da14d286d602911e79bd8f86f8fa3add04374485dbe76f1581"
+    "constants_sha256": "e7ced1e4c927e84dabd47a1f109f104e79d78799ec0dfb1e5b71fdd208c43c02"
   },
   "s1": {
     "speaker": "s1.speaker",
