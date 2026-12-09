@@ -356,13 +356,16 @@ def vo_nasal_segment(n: int, target: float, baseline: float = -0.1,
 
     Exactly replicates the shape of the existing nasal plateau
     path (build_phrase_tract, step 3b): symmetric ramps
-    min(max(2, 0.04·sr), n//4), anchored on the closed velar
-    baseline (−0.1). The τ = 20 ms smoothing of build_phrase_tract
-    (existing timer) applies downstream, unmodified.
+    min(max(2, RAMP_ORTHO_MS['VO']·sr/1000), n//4) — Remarque 4 nominal
+    parameter (40 ms historically) — anchored on the closed velar
+    baseline (−0.1). The τ = TAU_ORTHO_MS['VO'] = 20 ms smoothing of
+    build_phrase_tract (existing timer) applies downstream, unmodified.
     """
     if n <= 0:
         return np.zeros(0, dtype=np.float64)
-    ramp = min(max(2, int(0.04 * sr)), max(1, n // 4))
+    from .constants import RAMP_ORTHO_MS
+    ramp = min(max(2, int(RAMP_ORTHO_MS['VO'] * sr / 1000.0)),
+               max(1, n // 4))
     seg = np.full(n, float(target), dtype=np.float64)
     if ramp > 0:
         seg[:ramp] = np.linspace(baseline, target, ramp)

@@ -82,6 +82,7 @@ from vtl_synth.core.constants import (
     GlottisPreset,
     EffortBounds,
     EFFORT_DEFAULTS,
+    RAMP_ORTHO_MS,
 )
 from vtl_synth.core.types import GestureAnchor, GestureSyllable, GestureNode
 from vtl_synth.core.prosody_source import Segment, Syllable
@@ -104,7 +105,11 @@ DEFAULT_RELEASE_RAMP_MS: float = 30.0
 
 # Feature-specific ramps (ms)
 VOICING_RAMP_MS: float = 40.0        # Voicing on/off transition (smoothed)
-VELUM_RAMP_MS: float = 15.0         # Velum open/close transition
+# Velum open/close transition: single-sourced from the nominal orthogonal
+# branch constant RAMP_ORTHO_MS['VS'] (Remarque 4 — 15 ms historically).
+# The TimedEnvelope applies it to both VO and VS velum events (historical).
+_RAMP_ORTHO_VS: float = RAMP_ORTHO_MS['VS']
+VELUM_RAMP_MS: float = _RAMP_ORTHO_VS
 ASPIRATION_RAMP_MS: float = 8.0     # Aspiration transition
 F0_RAMP_MS: float = 15.0            # f0 transition (micro-prosody)
 EFFORT_RAMP_MS: float = 20.0        # Phonation effort transition

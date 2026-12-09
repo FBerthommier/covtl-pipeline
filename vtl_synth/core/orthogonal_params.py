@@ -45,6 +45,7 @@ from vtl_synth.core.constants import (
     TRACT_PARAM_NAMES,
     AUTO_PARAMS,
     VOWEL_TARGETS,
+    RAMP_ORTHO_MS,
 )
 from vtl_synth.core.speaker_jd import (
     parse_speaker_file,
@@ -373,7 +374,7 @@ class OrthogonalBranch:
         vowel_contexts: List[Optional[str]],
         t_ms: np.ndarray,
         segment_boundaries: List[Tuple[float, float]],
-        ramp_ms: float = 15.0,
+        ramp_ms: Optional[float] = None,
     ) -> np.ndarray:
         """Compute the VS(t) trajectory at TARGET_SR from JD.
 
@@ -387,8 +388,10 @@ class OrthogonalBranch:
             Time vector (ms).
         segment_boundaries : list[tuple]
             [(t_start, t_end), ...] for each phoneme.
-        ramp_ms : float
-            Transition ramp duration (ms).
+        ramp_ms : float, optional
+            Transition ramp duration (ms). None (default) resolves to the
+            nominal model constant RAMP_ORTHO_MS['VS'] (Remarque 4) —
+            15 ms historically.
 
         Returns
         -------
@@ -396,6 +399,8 @@ class OrthogonalBranch:
             VS(t) — velum shape.
         """
         n_frames = len(t_ms)
+        if ramp_ms is None:
+            ramp_ms = RAMP_ORTHO_MS['VS']
         vs = np.zeros(n_frames, dtype=np.float64)
         ramp_frames = max(1, int(ramp_ms * TARGET_SR / 1000.0))
 

@@ -282,6 +282,44 @@ TCONS_DEFAULT: float = 1.5   # Consonantal duration factor (120 ms / 80 ms)
 TVOY_DEFAULT: float = 0.5    # Vocalic duration factor (80 ms total / 160 ms nominal)
 
 # =============================================================================
+# RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
+# =============================================================================
+# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# of the orthogonal branch are a NOMINAL model parameter (same discipline as
+# TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
+# function signatures and modular constants.
+#
+# Values are the OBSERVED constants — no optimum is prescribed (the
+# parametrization IS the proposal); the defaults reproduce the current
+# behavior exactly:
+#   'VS' : 15 ms — historical default of OrthogonalBranch.compute_vs_trajectory
+#          (ramp_ms=15.0) and of the TimedEnvelope velum ramps
+#          (enveloppe.py VELUM_RAMP_MS).
+#   'VO' : 40 ms — nasal plateau ramps of build_phrase_tract step 3b and
+#          nasal_preproc.vo_nasal_segment (0.04 * TARGET_SR).
+#
+# Prescriptor time constants (first-order, same discipline):
+#   TAU_ORTHO_MS['VO'] = 20 ms — anti-click velar smoothing of
+#   build_phrase_tract (first-order filter on VO_from_blocks).
+RAMP_ORTHO_MS: Dict[str, float] = {
+    'VS': 15.0,
+    'VO': 40.0,
+}
+TAU_ORTHO_MS: Dict[str, float] = {
+    'VO': 20.0,
+}
+
+
+def get_ramp_ortho(canal: str) -> float:
+    """Nominal transition ramp (ms) of the orthogonal branch for a channel."""
+    return RAMP_ORTHO_MS[canal]
+
+
+def get_tau_ortho(canal: str) -> float:
+    """Nominal prescriptor time constant (ms) for a channel."""
+    return TAU_ORTHO_MS[canal]
+
+# =============================================================================
 # C_BEFORE_PAUSE_HOLD_MS — Hold for a C ending before a pause
 # =============================================================================
 # Source: reference github timit-ro-maeda.

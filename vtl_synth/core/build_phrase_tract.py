@@ -104,7 +104,7 @@ from vtl_synth.core.continuous import (
     parse_to_tract_trajectory,
     parse_to_segments,
 )
-from vtl_synth.core.constants import FS, T_S
+from vtl_synth.core.constants import FS, T_S, RAMP_ORTHO_MS, TAU_ORTHO_MS
 from vtl_synth.core.types import PolarTarget
 
 
@@ -855,9 +855,11 @@ def build_phrase_tract(
                 if _key in NASAL_CONSONANT_KEYS:
                     # nasality: velar opening over the sub-slice
                     # (rise/fall bounded to 20% of the slice,
-                    # max 40 ms — avoids spilling onto neighboring plateaus)
-                    _ramp = min(max(2, int(0.04 * TARGET_SR)),
-                                (_s1 - _s0) // 4)
+                    # max RAMP_ORTHO_MS['VO'] = 40 ms — avoids spilling
+                    # onto neighboring plateaus; Remarque 4 nominal param)
+                    _ramp = min(
+                        max(2, int(RAMP_ORTHO_MS['VO'] * TARGET_SR / 1000.0)),
+                        (_s1 - _s0) // 4)
                     _seg = np.ones(_s1 - _s0)
                     _seg[:_ramp] = np.linspace(0, 1, _ramp)
                     _seg[-_ramp:] = np.linspace(1, 0, _ramp)
@@ -871,8 +873,9 @@ def build_phrase_tract(
             # (VO = TAG_TO_VO_TARGET['nasalized'] = 0.5), 20% ramps.
             if _bi.kind == 'plateau' and getattr(_bi, 'nasal', False):
                 _w0, _w1 = _f, _f + _bi.n_steps
-                _ramp = min(max(2, int(0.04 * TARGET_SR)),
-                            max(1, (_w1 - _w0) // 4))
+                _ramp = min(
+                    max(2, int(RAMP_ORTHO_MS['VO'] * TARGET_SR / 1000.0)),
+                    max(1, (_w1 - _w0) // 4))
                 _seg = np.full(_w1 - _w0, VO_NASALIZED_VOWEL)
                 _seg[:_ramp] = np.linspace(-0.1, VO_NASALIZED_VOWEL, _ramp)
                 _seg[-_ramp:] = np.linspace(VO_NASALIZED_VOWEL, -0.1,
@@ -918,7 +921,8 @@ def build_phrase_tract(
     # velar dynamics does not anticipate jumps coming from the .tract).
     # The smoothing applies to the full VO trajectory (including the
     # −0.1 baseline), to guarantee the absence of discontinuities.
-    _vo_tau_ms = 20.0   # τ longer than 12 ms: anti-click margin
+    _vo_tau_ms = TAU_ORTHO_MS['VO']   # 20 ms nominal (Remarque 4); longer
+    # than 12 ms: anti-click margin
     _vo_alpha = 1.0 - np.exp(-1.0 / (_vo_tau_ms / 1000.0 * TARGET_SR))
     _vo_smooth = np.copy(VO_from_blocks)
     for _t in range(1, n_steps):
