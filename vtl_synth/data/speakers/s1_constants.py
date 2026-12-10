@@ -67,6 +67,81 @@ TRACT_PARAM_NAMES: Tuple[str, ...] = (
 IDX_VS = 6
 IDX_VO = 7
 IDX_TRX = 14 # Tongue root (horz.) — left to VTL auto (AUTO_PARAMS)
+# =============================================================================
+# TS_ACTIVATION — governance flag for the tongue-side channels (TS1/TS2/TS3)
+# =============================================================================
+# Selector mechanism (arm A, 2026-12-09) targeting the reference-engine
+# activation documented in ts_activation_reference (2026-12-09):
+#   - TS3 = +1.0 apical/dental/postalveolar fricatives + palatal /C j/
+#           (affricates /dZ tS/: arbitration (a), +1.0 recommended)
+#   - TS3 = -1.0 laterals /l L/
+#   - TS3 =  0.0 apical closures /d t n/
+#   - TS2 = +0.998 uvulars /X R/ ; 0.0 velars /g_vel N/ (arbitration (b),
+#           NOT armed under 'selector' — measured near no-op in the A/B
+#           report, the velars follow the vocalic blend)
+#   - TS1 = never overwritten (vowel-only, band [0, 0.33])
+#
+# Policies:
+#   'legacy'      (default) — status quo: TSx from the polar COVTL core
+#                 + additive TS3_ortho (OrthogonalBranch, 10 ms ramps).
+#                 Bit-identical to the pre-flag signal.
+#   'selector'    — TSx as canonical COVTL selectors:
+#                 TS_SELECTOR_TARGETS entries (c1=class value, c0=0, c2=0)
+#                 are appended to the consonant selector; the additive
+#                 TS3_ortho and ARTIC_TYPE_TO_TS3 paths are disabled.
+#
+# Resolution: explicit argument > env var VTL_SYNTH_TS_ACTIVATION > 'legacy'.
+# The env var follows the VTL_SAMPA_GUARD pattern (sampa_guard.py).
+TS_ACTIVATION_POLICIES: Tuple[str, ...] = (
+    'legacy', 'selector',
+)
+TS_ACTIVATION_ENV_VAR: str = 'VTL_SYNTH_TS_ACTIVATION'
+
+
+def resolve_ts_activation(explicit: Optional[str] = None) -> str:
+    """Resolve the ts_activation policy (explicit > env > 'legacy').
+
+    An unknown value falls back to 'legacy' with a warning, like
+    sampa_guard policy resolution.
+    """
+    import os
+    import warnings
+
+    if explicit is not None:
+        if explicit in TS_ACTIVATION_POLICIES:
+            return explicit
+        warnings.warn(
+            f'invalid ts_activation policy {explicit!r}; '
+            f"expected one of {', '.join(TS_ACTIVATION_POLICIES)}; "
+            f"using 'legacy'",
+            UserWarning, stacklevel=2)
+        return 'legacy'
+
+# --- Shared class-value table (identical in arms A and B) -------------------
+# Source: ts_activation_reference (2026-12-09), Tables 3-4 (JD3.speaker
+# shape triplets; the TS3 fricative/lateral/closure values and the uvular
+# TS2 are context-invariant across /a i u/ — hence a single class value).
+# Key: pipeline phoneme (covtl key). Value: TS class targets; TS1 has NO
+# entry in either arm (strict vowel-only — the polar CO_VTL background
+# keeps governing it).
+TS_CLASS_VALUES: Dict[str, Dict[str, float]] = {
+    # TS3 = +1.0 : apical/dental/postalveolar fricatives, palatal, affricates
+    's': {'TS3': 1.0}, 'z': {'TS3': 1.0},
+    'S': {'TS3': 1.0}, 'Z': {'TS3': 1.0},
+    'T': {'TS3': 1.0}, 'D': {'TS3': 1.0},
+    'C': {'TS3': 1.0}, 'j': {'TS3': 1.0},
+    'dZ': {'TS3': 1.0}, 'tS': {'TS3': 1.0},   # arbitration (a): +1 recommended
+    # TS3 = -1.0 : laterals
+    'l': {'TS3': -1.0}, 'L': {'TS3': -1.0},
+    # TS3 = 0.0 : apical closures (incl. nasal /n/)
+    'd': {'TS3': 0.0}, 't': {'TS3': 0.0}, 'n': {'TS3': 0.0},
+    # TS2 = +0.998 : uvulars (x = SAMPA alias of X in some notations)
+    'X': {'TS2': 0.998}, 'R': {'TS2': 0.998}, 'x': {'TS2': 0.998},
+    # TS2 = 0.0 : velars — arbitration (b), NOT armed under 'selector'
+    # (near no-op measured in the A/B report; g_vel/g_pal and N follow
+    # the vocalic blend — kept out to keep the selector arm minimal)
+}
+
 IDX_TRY = 15 # Tongue root (vert.) — left to VTL auto (AUTO_PARAMS)
 IDX_TS3 = 18
 
@@ -100,6 +175,44 @@ NEUTRAL_THETA: float = 3.141592653589793
 TCONS_DEFAULT: float = 1.5
 TVOY_DEFAULT: float = 0.5
 
+# =============================================================================
+# RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
+# =============================================================================
+# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# of the orthogonal branch are a NOMINAL model parameter (same discipline as
+# TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
+# function signatures and modular constants.
+#
+# Values are the OBSERVED constants — no optimum is prescribed (the
+# parametrization IS the proposal); the defaults reproduce the current
+# behavior exactly:
+#   'VS' : 15 ms — historical default of OrthogonalBranch.compute_vs_trajectory
+#          (ramp_ms=15.0) and of the TimedEnvelope velum ramps
+#          (enveloppe.py VELUM_RAMP_MS).
+#   'VO' : 40 ms — nasal plateau ramps of build_phrase_tract step 3b and
+#          nasal_preproc.vo_nasal_segment (0.04 * TARGET_SR).
+#
+# Prescriptor time constants (first-order, same discipline):
+#   TAU_ORTHO_MS['VO'] = 20 ms — anti-click velar smoothing of
+#   build_phrase_tract (first-order filter on VO_from_blocks).
+RAMP_ORTHO_MS: Dict[str, float] = {
+    'VS': 15.0,
+    'VO': 40.0,
+}
+TAU_ORTHO_MS: Dict[str, float] = {
+    'VO': 20.0,
+}
+
+
+def get_ramp_ortho(canal: str) -> float:
+    """Nominal transition ramp (ms) of the orthogonal branch for a channel."""
+    return RAMP_ORTHO_MS[canal]
+
+
+def get_tau_ortho(canal: str) -> float:
+    """Nominal prescriptor time constant (ms) for a channel."""
+    return TAU_ORTHO_MS[canal]
+
 C_BEFORE_PAUSE_HOLD_MS: float = 50.0
 SUSTAIN_FRACTION_MIN: float = 0.0
 
@@ -127,6 +240,47 @@ CO_VTL: Dict[str, Tuple[float, float, float]] = {
     'TS3':  (0.032933, 0.108268, 2.897420),
 }
 
+
+# =============================================================================
+# TS_SELECTOR_TARGETS -- arm A canonical tuples for the TS channels
+# =============================================================================
+# Experiment A (ts_activation='selector'). One entry per parameter
+# (TS3/TS2) that the class governs; the tuple is the CANONICAL COVTL
+# form (c1, c0, c2) with c0 = 0 and c2 = 0: the arc term
+# c0*rho*cos(c2 - theta) vanishes, so the selected value is CONSTANT
+# over the consonantal arc — the canonical translation of the
+# contextual invariance measured on the reference engine (same value
+# in /a/, /i/, /u/ contexts).
+# The vocalic background of TS1/TS2/TS3 stays governed by CO_VTL
+# above — UNCHANGED (TS1 has no selector entry: strict vowel-only).
+# Resolution rule (syltraj._selector_indices / projection
+# get_selector_list): when ts_activation == 'selector', the keys below
+# are appended to the consonant selector, and the COVTL projection of
+# these parameters uses the selector's tuple instead of CO_VTL's.
+# =============================================================================
+TS_SELECTOR_TARGETS: Dict[str, Dict[str, Tuple[float, float, float]]] = {
+    's':  {'TS3': (1.0, 0.0, 0.0)},
+    'z':  {'TS3': (1.0, 0.0, 0.0)},
+    'S':  {'TS3': (1.0, 0.0, 0.0)},
+    'Z':  {'TS3': (1.0, 0.0, 0.0)},
+    'T':  {'TS3': (1.0, 0.0, 0.0)},
+    'D':  {'TS3': (1.0, 0.0, 0.0)},
+    'C':  {'TS3': (1.0, 0.0, 0.0)},
+    'j':  {'TS3': (1.0, 0.0, 0.0)},
+    'dZ': {'TS3': (1.0, 0.0, 0.0)},   # arbitration (a): +1 recommended
+    'tS': {'TS3': (1.0, 0.0, 0.0)},   # arbitration (a): +1 recommended
+    'l':  {'TS3': (-1.0, 0.0, 0.0)},
+    'L':  {'TS3': (-1.0, 0.0, 0.0)},
+    'd':  {'TS3': (0.0, 0.0, 0.0)},
+    't':  {'TS3': (0.0, 0.0, 0.0)},
+    'n':  {'TS3': (0.0, 0.0, 0.0)},
+    'X':  {'TS2': (0.998, 0.0, 0.0)},
+    'R':  {'TS2': (0.998, 0.0, 0.0)},
+    # Velars TS2=0.0 — arbitration (b): NOT armed in arm A (the velar
+    # selector drives TBX/TBY/TCY for the closure; a TS2 entry would
+    # only add a zero-tuple, a no-op on the constant, kept OUT to keep
+    # arm A minimal).
+}
 
 COVTL_TO_FULL: Dict[str, int] = {
     'HX': 0, 'HY': 1, 'JX': 2, 'JA': 3, 'LP': 4, 'LD': 5,

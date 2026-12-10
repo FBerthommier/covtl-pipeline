@@ -19,7 +19,7 @@
     "f0_default": 114.908,
     "description": "DVTD sujet 1 male (IRM DVTD, VTL reel ~20 cm) — constants v3 : phase 2 D15 + TTY natif (correctif bunching) + @ multi-criteres ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees",
     "speaker_sha256": "64ec4db032ed32b8f8a052fc00ed76676a6b8f1c57c2650dde8262924f681bbd",
-    "constants_sha256": "b7a4b0f4141a95f9aef69f563af3f8060b64be7f073f218713c2915d86707871"
+    "constants_sha256": "05230de2ae6461be26e3e5d4229117763f4b92caf0aa807542e9bd3720772c61"
   },
   "s2": {
     "speaker": "s2.speaker",
@@ -27,7 +27,7 @@
     "f0_default": 181.008,
     "description": "DVTD sujet 2 female (IRM DVTD) — constants v3 : phase 2 D15 + TTY natif (correctif bunching) + @ multi-criteres ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees",
     "speaker_sha256": "46c0b3042b584b9672fc7a7e6d2d7e53f468c079c9f955f50439bb2521c7de0b",
-    "constants_sha256": "bde9e9902224a9c73ee52fafc757ef5ab9eef822339d712795f5fc2c44ad1ec1"
+    "constants_sha256": "98d63d67597b6a85029129cf75f1fb4a2c593ca077075e554e8460a9f10f1cf9"
   },
   "m01": {
     "speaker": "m01.speaker",
@@ -43,6 +43,6 @@
     "f0_default": 232.458,
     "description": "W02 female (ZIP officiel VTL 2.4, Option A + mapping glottal 2025) — constants v3 : phase 2 D15 + TTY natif + @ multi-criteres ; COVTL c0/c1 22/09 : TTY c1 occlusion apicale (cible in-situ (1.2, 258.75 deg)) ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees ; TTY 25/09 (c0,c1) : pointe descendue en voyelles, occlusion apicale conservee",
     "speaker_sha256": "fc9c369bc451d70ea0b563ec2f459f4059f5dc9f0e165443bf7231e40153b3ef",
-    "constants_sha256": "ed1231fab16b8af8e9c687dba3cbe4fbcb97856d510c063c29b5f9c92831429a"
+    "constants_sha256": "bf13052ecc6a029f02e1c4bafad7bbcfd2b5754db5f7c07550980b69ca74147c"
   }
 }

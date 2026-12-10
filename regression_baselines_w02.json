@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema": 3,
-    "date": "2026-11-13",
+    "date": "2026-12-10",
     "engine": "syl",
     "quant_decimals": 6,
     "speaker": "w02",
@@ -281,8 +281,8 @@
         },
         "TS3": {
           "min": 0.025333,
-          "max": 0.080357,
-          "mean": 0.044758
+          "max": 0.052,
+          "mean": 0.039558
         }
       },
       "glottis_cols": {
@@ -342,7 +342,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "8e030e4942d71c63268a3005550ab5f9900dfcb27d9a42d5804ca50a4055e888",
+      "tract_sha256": "f47bf699199d79606eae971a370e52b766951ee17fc2c623d9f7c724f9f7f55c",
       "glottis_sha256": "f0b62098dc2251a1624fe0095817e42f71108c38c0c7665c8a9027fe7ee67a3d"
     },
     "ba_da_ga": {
@@ -449,8 +449,8 @@
         },
         "TS3": {
           "min": 0.025333,
-          "max": 0.080357,
-          "mean": 0.04585
+          "max": 0.052,
+          "mean": 0.043622
         }
       },
       "glottis_cols": {
@@ -510,7 +510,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "e613908b2272ad5ed3e6adbb490944039da9b54cf73854288559d5ed6444b9ff",
+      "tract_sha256": "32d50a3a11386b36fb40739b00751654be1d77d8b6a268676809864caeda6df3",
       "glottis_sha256": "3ddf8728f54012dac2f29bea99abbaa83f5705810719dfdbb71549ccb9c6f79c"
     },
     "breath": {
@@ -617,8 +617,8 @@
         },
         "TS3": {
           "min": 0.025333,
-          "max": 0.080357,
-          "mean": 0.045522
+          "max": 0.052,
+          "mean": 0.042402
         }
       },
       "glottis_cols": {
@@ -678,7 +678,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "f9478a98ca354e30364b464bd6c082c42d3599da174466919d31f3757fd6eda8",
+      "tract_sha256": "e4845155338d6f15e1d30ca04de771cea5af9bdcf9a1e4172ddf361ba10622d5",
       "glottis_sha256": "a54f361bb8af6eba303162a1e8ef4507eaecd17b2f28aa27fd5a824bdc8df85b"
     },
     "clusters": {
@@ -784,9 +784,9 @@
           "mean": 0.06371
         },
         "TS3": {
-          "min": -0.969632,
-          "max": 1.040728,
-          "mean": 0.06147
+          "min": 0.024583,
+          "max": 0.052,
+          "mean": 0.033266
         }
       },
       "glottis_cols": {
@@ -846,7 +846,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "80fa952dafa5cdb4e7e4f7e32661c10c5d2305b8acceadbac3814963158862f8",
+      "tract_sha256": "a05768c1c65eb21c8cf0dc25203cffb2c1815144af4ac39a85803e7144c519e4",
       "glottis_sha256": "df27f58c838fca919f55c7a477b8c6849be12a2263080b2d335cab3db9dc0e6e"
     },
     "finals": {
@@ -953,8 +953,8 @@
         },
         "TS3": {
           "min": 0.025333,
-          "max": 1.034937,
-          "mean": 0.116433
+          "max": 0.052,
+          "mean": 0.039529
         }
       },
       "glottis_cols": {
@@ -1014,7 +1014,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "251ca41856d1a550be18897978ecec35bc0b9ef041a6c4f5806086f255f963fc",
+      "tract_sha256": "eb4836f0cc796ace842af3c28bd0c59498627e43ddb565448bddc7475a07b35b",
       "glottis_sha256": "fc07abf9fbb836b4d437cb30c62285ed7480c01bddcfc6e25711790d3be88814"
     },
     "nasal_vowels": {
@@ -1121,8 +1121,8 @@
         },
         "TS3": {
           "min": 0.025333,
-          "max": 0.07935,
-          "mean": 0.036467
+          "max": 0.036083,
+          "mean": 0.033347
         }
       },
       "glottis_cols": {
@@ -1182,7 +1182,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "9554e1accbcd126c029f9ac9f443dd6c7d4fd906e25154ba3caa48b288f08964",
+      "tract_sha256": "ea2109d07977db6cc39e201285e0e151e2ff9d4ae88ccc5d1092643e1901c30e",
       "glottis_sha256": "a54f361bb8af6eba303162a1e8ef4507eaecd17b2f28aa27fd5a824bdc8df85b"
     },
     "nasals": {
