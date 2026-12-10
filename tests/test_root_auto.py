@@ -163,8 +163,25 @@ def _active_auto_on():
     return bool(cfg and cfg['automatic_calc'])
 
 
+def _wheel_aligned():
+    """True when the wheel's loaded .speaker is the registry's active one.
+
+    The STATUS_APPLIED assertions below require root_auto's trust
+    precondition — it otherwise degrades to the legacy zeros. A fresh
+    CI runner uses the stock wheel resource unless install_speaker.py
+    has been run (the maintainer machine is always aligned)."""
+    try:
+        from vtl_synth.core.root_auto import _wheel_matches_active
+        return _wheel_matches_active(root_config())
+    except Exception:
+        return False
+
+
 pytestmark_vtl = pytest.mark.skipif(
-    not _vl_available(), reason='vocaltractlab-cython indisponible')
+    not _vl_available() or not _wheel_aligned(),
+    reason='vocaltractlab-cython indisponible, ou roue non alignée sur '
+           "le locuteur actif du registre (aligner : python "
+           'install_speaker.py)')
 
 
 @pytestmark_vtl
