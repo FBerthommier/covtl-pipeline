@@ -65,13 +65,12 @@ jobs:
       # (constants.py + ACTIVE_SPEAKER marker) and runs the baseline
       # tests for each speaker in a fresh subprocess. The audio wheel is
       # not involved (baselines stop at the tract/glottis matrices).
-      # Scoped to jd3 for now: the m01/s1/s2/w02 baselines predate the
-      # pending recalibration of those speakers (TRX/TRY campaign GO
-      # PROVISOIRE, 2026-12-08) — their matrix runs are re-enabled once
-      # the recalibration is done and the per-speaker baselines are
-      # regenerated (python scripts/run_baselines_matrix.py --regen).
+      # Full 5-speaker matrix (re-armed 2026-12-10): the m01/s1/s2/w02
+      # constants are structurally synced with the 2026-12-09 engine
+      # wave and their baselines are regenerated under it (m01
+      # recalibration merged, junction feat/junction-2026-12-10).
       - name: Baseline matrix
-        run: python scripts/run_baselines_matrix.py --speaker jd3
+        run: python scripts/run_baselines_matrix.py
 
   # Wave 4 recommendation (COVERAGE_REPORT.md wave 3 §7.4): the V1V2 ×
   # sandhi composition test is skipped when only the Branch A stub is
