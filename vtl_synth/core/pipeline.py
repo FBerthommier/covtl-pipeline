@@ -603,25 +603,47 @@ class Pipeline:
         if self.expressive and self._expressivity is not None:
             pause_breath_ms = self._expressivity.pause_breath_ms
         for pi, phrase in enumerate(phrases):
-            tract400, glott400 = build_phrase_tract(
-                phrase,
-                phrase_id=pi + 1,
-                label=f'{stem}_{pi + 1}',
-                output_dir=str(out_dir / 'phrases'),
-                f0_hz=self.f0_hz,
-                speaker=self.speaker,
-                speaker_file=self.speaker_file,  # N1: ortho layer, per request
-                use_orthogonal=self.use_orthogonal,
-                return_data=True,
-                sampa_guard=sampa_guard,
-                verbose=False,
-                t_cons=t_cons_steps,
-                t_voy=t_voy_steps,
-                pause_short_ms=self.pause_short_ms,
-                pause_long_ms=self.pause_long_ms,
-                pause_breath_ms=pause_breath_ms,
-                tag_overrides=self.tag_overrides,
-            )
+            # probe12 (audit 2026-12-04): the SAMPA guard reports the
+            # unknown symbols it drops through the Python warnings
+            # channel (inside build_phrase_tract), while
+            # PipelineResult.warnings only carried the g2p/sandhi
+            # diagnostics. Capture the channel here so both arrive in
+            # the same list; engine behaviour is untouched.
+            import warnings as _py_warnings
+            with _py_warnings.catch_warnings(record=True) as caught:
+                _py_warnings.simplefilter('always')
+                tract400, glott400 = build_phrase_tract(
+                    phrase,
+                    phrase_id=pi + 1,
+                    label=f'{stem}_{pi + 1}',
+                    output_dir=str(out_dir / 'phrases'),
+                    f0_hz=self.f0_hz,
+                    speaker=self.speaker,
+                    speaker_file=self.speaker_file,  # N1: ortho layer
+                    use_orthogonal=self.use_orthogonal,
+                    return_data=True,
+                    sampa_guard=sampa_guard,
+                    verbose=False,
+                    t_cons=t_cons_steps,
+                    t_voy=t_voy_steps,
+                    pause_short_ms=self.pause_short_ms,
+                    pause_long_ms=self.pause_long_ms,
+                    pause_breath_ms=pause_breath_ms,
+                    tag_overrides=self.tag_overrides,
+                )
+            seen = set(warnings)
+            for _w in caught:
+                if not issubclass(_w.category, UserWarning):
+                    continue  # keep DeprecationWarning etc. off the list
+                msg = f'phrase {pi + 1}: {_w.message}'
+                if msg not in seen:
+                    seen.add(msg)
+                    warnings.append(msg)
+                    # catch_warnings(record=True) suppresses the default
+                    # stderr display; re-emit on stderr so CLI users
+                    # keep seeing the guard diagnostics as before.
+                    import sys
+                    print(f'[pipeline] {warnings[-1]}', file=sys.stderr)
             # F0 prosody: expressive (pitch accents + attack resets +
             # nuclear fall, plan aligned on the syltraj blocks) or
             # monotone declination (language pack: gains of the
