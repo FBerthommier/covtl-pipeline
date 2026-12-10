@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema": 3,
-    "date": "2026-11-13",
+    "date": "2026-12-10",
     "engine": "syl",
     "quant_decimals": 6,
     "speaker": "s1",
@@ -281,8 +281,8 @@
         },
         "TS3": {
           "min": 0.032933,
-          "max": 0.193626,
-          "mean": 0.103839
+          "max": 0.13799,
+          "mean": 0.088959
         }
       },
       "glottis_cols": {
@@ -342,7 +342,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "c87d701cb48370ea6077d9710d3473f42101c6f5c96cc537507955c95bbf2a10",
+      "tract_sha256": "5c380c17c66af52fa8425e82bd465981cd385b440029be8136abe22fd6759593",
       "glottis_sha256": "3fd7e22448d1d335d72c48c2d46cb93f2238957847049fc6b43d8b2b4015c74b"
     },
     "ba_da_ga": {
@@ -449,8 +449,8 @@
         },
         "TS3": {
           "min": 0.032933,
-          "max": 0.193626,
-          "mean": 0.111344
+          "max": 0.13799,
+          "mean": 0.104966
         }
       },
       "glottis_cols": {
@@ -510,7 +510,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "78eb54f8d1e9ec92d9e6252e750f042e50fb2d49f5b1f6b9b93a08667b57a125",
+      "tract_sha256": "cbf42c577c05b949f745c226982b1791e999ad1ba42e68e3adbe920677f66e3e",
       "glottis_sha256": "3762059b5e1018924a309821f480b6dc0cd8d67306e688d53c5eef8dd0c0bc55"
     },
     "breath": {
@@ -617,8 +617,8 @@
         },
         "TS3": {
           "min": 0.032933,
-          "max": 0.193626,
-          "mean": 0.109092
+          "max": 0.13799,
+          "mean": 0.100164
         }
       },
       "glottis_cols": {
@@ -678,7 +678,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "e028f9b89193f4974a5614f257c01caa689af02748c2f8745b02da619da44d62",
+      "tract_sha256": "f73f2221e74a3a1f708e9d8e2890c0fdbc25d45491bf6d69ee344b77724ff75d",
       "glottis_sha256": "c14301c91594f49dea295b378f3b190b85a5cf2624d563dd1d734b5fb402f66c"
     },
     "clusters": {
@@ -784,9 +784,9 @@
           "mean": 0.042305
         },
         "TS3": {
-          "min": -0.947259,
-          "max": 1.109282,
-          "mean": 0.069715
+          "min": -0.057302,
+          "max": 0.13799,
+          "mean": 0.035464
         }
       },
       "glottis_cols": {
@@ -846,7 +846,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "5c7490867cd4113c6a1dc1911f217632cd7b19b2b1718d510d352f9960122ec5",
+      "tract_sha256": "8a78eca02b12a92b13299fdf94514ed49b5a897a1dbdb23135ccaf90c5c5a0c5",
       "glottis_sha256": "ddef90aee08d548f048148777f42331a45ea704ed8a6c8df4f7385024fda33cf"
     },
     "finals": {
@@ -953,8 +953,8 @@
         },
         "TS3": {
           "min": 0.032933,
-          "max": 1.086524,
-          "mean": 0.174626
+          "max": 0.13799,
+          "mean": 0.088845
         }
       },
       "glottis_cols": {
@@ -1014,7 +1014,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "c19901dfd85c933e03668a8ce3fda0fd68324059c6030c16ab32acc7f2b524e2",
+      "tract_sha256": "236408a6c3d8f6acf6a1a3d1d34970b2fd713aa792090d49a1b00c412c8918ca",
       "glottis_sha256": "f4e7fb84d9767b578a9024fd3eb00694fc720b6a79310133ee111b5d194b115c"
     },
     "nasal_vowels": {
@@ -1121,8 +1121,8 @@
         },
         "TS3": {
           "min": 0.032933,
-          "max": 0.193727,
-          "mean": 0.095524
+          "max": 0.109424,
+          "mean": 0.086596
         }
       },
       "glottis_cols": {
@@ -1182,7 +1182,7 @@
           "mean": 0.0
         }
       },
-      "tract_sha256": "a924bfdeb6a24daf08f2a9b0e816f6b31e825771c3d9427bcebb4bfbb9d9dacd",
+      "tract_sha256": "b7545782d775c826aef318d32cfa6083b71f81cfd3feae53c440c7357f95de01",
       "glottis_sha256": "c14301c91594f49dea295b378f3b190b85a5cf2624d563dd1d734b5fb402f66c"
     },
     "nasals": {
