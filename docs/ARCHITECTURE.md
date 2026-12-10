@@ -203,6 +203,23 @@ per phrase: build_phrase_tract(...)
   endpoint scoping (C0 continuity at boundaries). VV transitions that
   would close the tract are routed through the schwa (probe threshold
   0.18 cm^2).
+- **Cluster scoping — "fix A" (2026-09-04, probe12 of the
+  2026-12-04 audit)**: `syltraj.build_cluster_pval` runs the SELECTION
+  VECTOR as a global union (reference `uniform_params`) active on all
+  (m+1) sub-arcs, with PER-PARAMETER SCOPING of the endpoints: for each
+  parameter p and each sub-arc k, the endpoint equals the polar target
+  of C_k if p ∈ sel(C_k), otherwise the value of the vocalic background
+  arc at that frame. This gives exact C0 continuity at sub-arc
+  boundaries (a parameter owned by C_k arrives at — and departs from —
+  its target; jump = 0, versus 2.1 with global polar projections and
+  1.9 with adjacent unions) and keeps non-owned parameters on the
+  background instead of the (uncalibrated) polar projection of
+  consonants whose selector is a subset — e.g. b (θ 50°, velar
+  direction) no longer closes the velum during its hold. The temporal
+  mixing rk = cos(θ/2)^Pexp is that of the reference arcs (ν=−1,
+  K=1000, Pexp=2); m=1 is effectively unchanged. The cap m ≤ 3 (schwa)
+  is guaranteed upstream by `_limit_long_sequences`, not in
+  `build_cluster_pval`.
 
 ### Two representation layers
 
