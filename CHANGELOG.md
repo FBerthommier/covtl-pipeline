@@ -7,6 +7,27 @@ Format: Keep a Changelog — https://keepachangelog.com/
 
 ### Fixed
 
+- Documentation of the legacy TS3 additive path (extensive-test
+  campaign, 2026-12-09): three anomalies detected by the pre-commit
+  campaign are now documented at their exact sites. (1) The
+  `t_cons`/`t_voy` parameters of `build_phrase_tract` (engine='syl')
+  are STEPS of 10 ms, not milliseconds — the docstring wrongly said
+  "(ms)" (passing t_cons=160 means a 1600 ms arc; the historical
+  'T160' setting is t_cons=16); docstring-only fix, no signal change.
+  (2)+(3) Under `ts_activation='legacy'` ONLY, the additive TS3_ortho
+  override is applied at the parser segment clock — which lags the
+  realized polar arc (~62-145 ms vs ~300-410 ms on the /pV-C-Vp/
+  probe, same parser-clock discrepancy as the glottal shape events) —
+  and also resolves labial closures from the JD contextual shapes
+  (+0.149 in /a/), adding a spurious off-arc bump on /p b m/ in /a i/
+  context. Both are DOCUMENTED on `OrthogonalBranch.
+  get_orthogonal_trajectories` / `get_ts3_for_phoneme` (comments
+  only, no signal change): 'legacy' is the frozen bit-identical
+  reference pinned by the regression baselines and the flag
+  contract, and the 'selector' policy (Remark 5) removes both
+  anomalies by construction. Measurements: the 2026-12-09 extensive
+  campaign (84/84 legacy bit-identity, P1 isolation, /aba//ibi/
+  artifact attribution, P3 arc-region check).
 - Tongue-root trace (audit TRX/TRY, 2026-12-08): the written `.tract`
   files kept `TRX = TRY = 0` for every speaker — correct for the
   assembled arrays (the COVTL core delegates the root to VTL,

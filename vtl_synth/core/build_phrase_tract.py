@@ -404,11 +404,17 @@ def build_phrase_tract(
         (deprecated alignment reference, RISK-002 — no
         parameterizable t_cons/t_voy).
     t_cons : int, optional
-        Consonantal arc duration (ms) for engine='syl'.
-        None → engine default. Validated setting: 160 (T160).
+        Consonantal arc duration for engine='syl', in STEPS of 10 ms
+        (syltraj.build_phrase_pval contract: 't_cons / t_voy: direct
+        override in steps, e.g. 16 = 160 ms').  None → engine default.
+        The historical 'T160' validated setting is t_cons=16
+        (= 160 ms).  CAUTION: the value is NOT milliseconds — passing
+        t_cons=160 means a 1600 ms arc (units bug trap, documented in
+        the 2026-12-09 extensive-test report, 'Ecarts' section).
     t_voy : int, optional
-        Vocalic arc duration (ms) for engine='syl'.
-        None → engine default.
+        Vocalic plateau duration for engine='syl', in STEPS of 10 ms
+        (the vocalic transition arc equals 2·t_voy steps).  None →
+        engine default.  Same units caveat as t_cons.
     pause_short_ms : float, optional
         Short-pause duration (ms), engine='syl' only.
         None → 200 ms.

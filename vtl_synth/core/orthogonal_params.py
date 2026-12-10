@@ -190,6 +190,15 @@ class OrthogonalBranch:
         -------
         float or None
             TS3 value, or None if COVTL handles it.
+
+        NOTE (legacy anomaly (b), documented 2026-12-09): labial
+        closures carry no TS3 consonantal target (reference Tables 3-4:
+        labials keep the vocalic blend), yet the JD contextual shape
+        lookup below returns their vowel-context value (+0.149 / -0.050
+        / 0.000), which the additive legacy override then applies
+        OFF-ARC. Removed by ts_activation='selector' (Remark 5); kept
+        here because 'legacy' is the frozen bit-identical reference.
+        See get_orthogonal_trajectories for the full note.
         """
         # Vowels use the COVTL core TS3 (HARD-005: direct test
         # against VOWEL_TARGETS — the old literal list contained
@@ -460,6 +469,39 @@ class OrthogonalBranch:
         dict[str, np.ndarray]
             - 'VS_ortho' : velum shape at TARGET_SR
             - 'TS3_ortho' : contextual TS3 override at TARGET_SR
+
+        Known legacy-path anomalies (DOCUMENTED 2026-12-09, deliberately
+        NOT fixed in place — see note below):
+
+        (a) Clock misalignment. The segment boundaries below are built
+            from the parser's ``segment_durations_ms`` (t_start clock),
+            which does NOT match the realized polar-arc timing of the
+            syl engine: on a /pV-C-Vp/ probe (t_cons=7, t_voy=17,
+            pause 50) the additive TS3_ortho fires at ~62-145 ms while
+            the consonantal arc sits at ~300-410 ms — the same parser
+            clock discrepancy already documented for the glottal shape
+            events. Under 'legacy' the additive override is therefore
+            applied OFF-ARC.
+
+        (b) Labial contextual artifact. ``get_ts3_for_phoneme`` also
+            resolves labial closures from the JD contextual shapes
+            (ll-labial-closure(a) = +0.149, (i) = -0.050, (u) = 0.000),
+            so the additive override adds that vowel-context value at
+            the (misaligned) segment clock even though labials have no
+            TS3 consonantal target — a spurious off-arc bump on every
+            /p b m/ in /a i/ context (measured: /aba/ +0.149 at
+            62-88 ms; /ibi/ -0.050).
+
+        Both anomalies exist ONLY under ts_activation='legacy' and are
+        removed by the 'selector' policy (Remark 5 — one mechanism per
+        channel: the selector tuples own the governed TS columns ON the
+        arc). 'legacy' is the frozen bit-identical reference: the
+        regression baselines (sha256-pinned tracts) and the flag
+        contract pin its signal, so the correction in place would
+        require re-validating the acoustically-validated baseline state
+        and is intentionally out of scope. Measurements and analysis:
+        test_extensif_out/p5_report/PRE_COMMIT_REPORT.md (2026-12-09),
+        §P2.1 'Découverte de structure' and §P3 'non gouvernées'.
         """
         n_frames = int(total_duration_ms * TARGET_SR / 1000.0) + 1
         t_ms = np.linspace(0, total_duration_ms, n_frames)
