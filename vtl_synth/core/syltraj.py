@@ -269,9 +269,11 @@ class SylBlock:
 # 15-param projection (reference polar.py on our 15-param CO)
 # ==========================================================================
 
-def compute_P(rho: float, theta: float) -> np.ndarray:
-    CO = _co_matrix()
-    return CO[:, 1] + rho * CO[:, 0] * np.cos(CO[:, 2] - theta)
+# probe6 (audit 2026-12-04): compute_P used to be duplicated here (on the
+# cached _co_matrix) and in core/polar.py, with the identical P(p) =
+# CO[p,1] + rho*CO[p,0]*cos(CO[p,2]-theta). Single definition now lives in
+# core.polar; re-exported so `from syltraj import compute_P` keeps working.
+from .polar import compute_P  # noqa: E402
 
 
 _CO_CACHE = None

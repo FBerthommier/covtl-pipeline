@@ -1,9 +1,9 @@
 {
   "_meta": {
     "created": "2026-09-11",
-    "note": "Source unique de verite multi-speakers. Le speaker actif est designe par le marqueur ACTIVE_SPEAKER (nom court) ; install_speaker.py permute constants.py + ressource wheel. s1/s2 constants v2 : phase 2 corrigee (scripts/calibrate_fine_v2.py). 2026-11-24 : audit schwa — @ interieur (0.580, pi) sur jd3/s1/s2 (m01/w02 inchanges), haches regenerees. 2026-11-26 : audit rectification VV — commentaire @ (cible de rectification), hache regeneree. 2026-12-04 : backport FIX-2 dans jd3_constants.py (retrait de l'entree palatale 'j' 1.22/1deg doublon masque + commentaires Glides alignes sur core/constants.py) — la wheel et la source jd3 du registre sont a nouveau canoniquement identiques (hash canonique 8bebcd77ad38), plus de CONSTANTS INCONSISTENCY a l'installation fraiche. 2026-12-08: IDX_TRX/IDX_TRY (14/15) ajoutes aux 5 sources *_constants.py (fix trace racine effective, root_auto.py) — haches regenerees, JD3_CONSTANTS_HASH_PREFIX du test repine. 2026-12-09: RAMP_ORTHO_MS/TAU_ORTHO_MS (Remarque 4, rampe parametrable branche orthogonale) ajoutes a core/constants.py + jd3_constants.py (miroir canonique) — haches jd3 regenerees.",
+    "note": "Source unique de verite multi-speakers. Le speaker actif est designe par le marqueur ACTIVE_SPEAKER (nom court) ; install_speaker.py permute constants.py + ressource wheel. s1/s2 constants v2 : phase 2 corrigee (scripts/calibrate_fine_v2.py). 2026-11-24 : audit schwa — @ interieur (0.580, pi) sur jd3/s1/s2 (m01/w02 inchanges), haches regenerees. 2026-11-26 : audit rectification VV — commentaire @ (cible de rectification), hache regeneree. 2026-12-04 : backport FIX-2 dans jd3_constants.py (retrait de l'entree palatale 'j' 1.22/1deg doublon masque + commentaires Glides alignes sur core/constants.py) — la wheel et la source jd3 du registre sont a nouveau canoniquement identiques (hash canonique 8bebcd77ad38), plus de CONSTANTS INCONSISTENCY a l'installation fraiche. 2026-12-08: IDX_TRX/IDX_TRY (14/15) ajoutes aux 5 sources *_constants.py (fix trace racine effective, root_auto.py) — haches regenerees, JD3_CONSTANTS_HASH_PREFIX du test repine. 2026-12-09: RAMP_ORTHO_MS/TAU_ORTHO_MS (Remarque 4, rampe parametrable branche orthogonale) ajoutes a core/constants.py + jd3_constants.py (miroir canonique) — haches jd3 regenerees. 2026-12-10: audit probe 2026-12-04, items 4/8/9 (directs) — VTL_PARAM_TABLE (table officielle des 19 parametres), lazy re-export compute_P (__getattr__), assertion CO_VTL/COVTL_PARAMS — ajoutes a core/constants.py + jd3_constants.py (miroir canonique) — haches jd3 regenerees.",
     "wheel_default_sha256": "a583bdaaa7ffe216d65b088cc7541664e2633bfff76b79c63861fdd7bc571f00",
-    "jd3_constants_reference_sha256": "84f1d9f6de2d94752ac576dbf3541b7d0c66ccc447a948deb73998d773754ed1"
+    "jd3_constants_reference_sha256": "431eae84acf5d58bff07831a5e457b271d3b8cea9a3c132e07dbdc8bb54c3a1f"
   },
   "jd3": {
     "speaker": "jd3.speaker",
@@ -11,7 +11,7 @@
     "f0_default": 102.216,
     "description": "JD3 reference (original SynthVTL24b)",
     "speaker_sha256": "e1e592dae13991e981c17bcc326cccc7bce3705e3862eb77fdeaeb238418a503",
-    "constants_sha256": "84f1d9f6de2d94752ac576dbf3541b7d0c66ccc447a948deb73998d773754ed1"
+    "constants_sha256": "431eae84acf5d58bff07831a5e457b271d3b8cea9a3c132e07dbdc8bb54c3a1f"
   },
   "s1": {
     "speaker": "s1.speaker",

@@ -373,6 +373,51 @@ def render_tract_svgs(
     return svg_paths
 
 
+def render_tract_svg_string(tract_state: np.ndarray) -> str:
+    """Renders a vocal tract state to an SVG **string** (no file).
+
+    In-memory variant of :func:`render_tract_svg` for notebook use:
+    the state goes through a temporary file (the underlying
+    ``vocaltractlab_cython.tract_state_to_svg`` only writes to disk),
+    which is read back and returned as text.
+
+    Parameters
+    ----------
+    tract_state : np.ndarray, shape (19,)
+        Vocal tract state (19 VTL parameters).
+
+    Returns
+    -------
+    str
+        The SVG document as text.
+
+    Raises
+    ------
+    ImportError
+        If vocaltractlab-cython is not installed.
+    ValueError
+        If tract_state does not have 19 elements.
+    """
+    require_vtl()
+
+    import tempfile
+
+    tract_state = np.asarray(tract_state, dtype=np.float64).ravel()
+    if len(tract_state) != 19:
+        raise ValueError(
+            f"tract_state must have 19 elements, got {len(tract_state)}"
+        )
+
+    fd, tmp_path = tempfile.mkstemp(suffix='.svg')
+    os.close(fd)
+    try:
+        _vtl_tract_state_to_svg(tract_state, tmp_path)
+        with open(tmp_path, 'r', encoding='utf-8') as f:
+            return f.read()
+    finally:
+        os.remove(tmp_path)
+
+
 # ==========================================================================
 # 3. Video: SVG → MP4 via ffmpeg
 # ==========================================================================

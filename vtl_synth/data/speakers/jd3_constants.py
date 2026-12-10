@@ -107,6 +107,36 @@ N_VTL_PARAMS: int = len(COVTL_PARAMS)  # 15
 AUTO_PARAMS: Tuple[str, ...] = ('TRX', 'TRY')
 
 # =============================================================================
+# VTL_PARAM_TABLE — official exportable description of the 19 tract params
+# =============================================================================
+# probe4 (audit 2026-12-04): earlier course material described the TBX/TBY
+# pair as "tongue tip/blade" while get_param_info said "tongue blade" for
+# TB — this table is the single authority (matches the VTL 2.3 .tract
+# file naming; TS1/TS2/TS3 are the tongue-side channels, cf. the
+# TS_ACTIVATION section below).
+VTL_PARAM_TABLE: Dict[str, str] = {
+    'HX':  'hyoid (x)',
+    'HY':  'hyoid (y)',
+    'JX':  'jaw (x)',
+    'JA':  'jaw angle (jaw opening)',
+    'LP':  'lip protrusion',
+    'LD':  'lips distance (aperture)',
+    'VS':  'velum shape (extension)',
+    'VO':  'velum opening (nasality)',
+    'TCX': 'tongue body (dorsum), antero-posterior',
+    'TCY': 'tongue body (dorsum), vertical',
+    'TTX': 'tongue tip, antero-posterior',
+    'TTY': 'tongue tip, vertical',
+    'TBX': 'tongue base (dorso-velar), antero-posterior',
+    'TBY': 'tongue base (dorso-velar), vertical',
+    'TRX': 'tongue root, horizontal (VTL auto-driven)',
+    'TRY': 'tongue root, vertical (VTL auto-driven)',
+    'TS1': 'tongue side 1 (left channel)',
+    'TS2': 'tongue side 2 (uvular closure channel)',
+    'TS3': 'tongue side 3, posterior (lateral/fricative mode)',
+}
+
+# =============================================================================
 # TS_ACTIVATION — governance flag for the tongue-side channels (TS1/TS2/TS3)
 # =============================================================================
 # Selector mechanism (arm A, 2026-12-09) targeting the reference-engine
@@ -452,6 +482,13 @@ for _idx, _pname in enumerate(COVTL_PARAMS):
     CO[_idx, 0] = _c0   # column 0 = c0
     CO[_idx, 1] = _c1   # column 1 = c1
     CO[_idx, 2] = _c2   # column 2 = c2
+
+# probe9 (audit 2026-12-04): the CO rows follow COVTL_PARAMS while every
+# coefficient is read from CO_VTL BY NAME — the dict's insertion order is
+# NOT the COVTL_PARAMS order, so zipping CO rows with list(CO_VTL) would
+# silently mismatch. Lock the name coverage at load time.
+assert set(COVTL_PARAMS) == set(CO_VTL), \
+    'CO_VTL keys must cover exactly COVTL_PARAMS'
 
 # =============================================================================
 # Vowel targets (ρ, θ) — strict Maeda anchors
@@ -1141,3 +1178,18 @@ class SpeakerConfig:
             for key, value in overrides.items():
                 setattr(base, key, value)
         return base
+
+
+def __getattr__(name: str):
+    # probe8 (audit 2026-12-04): CO / CO_VTL live here while the polar
+    # projection identity Eq. 7 that consumes them (compute_P) lives in
+    # core.polar. A lazy re-export keeps `from constants import
+    # compute_P` working for course material without a circular import
+    # (core.polar imports this module). The canonical definition stays
+    # core.polar.compute_P.
+    if name == 'compute_P':
+        from vtl_synth.core.polar import compute_P
+        return compute_P
+    raise AttributeError(
+        f'module {__name__!r} has no attribute {name!r} '
+        f"(compute_P is lazily re-exported from core.polar)")

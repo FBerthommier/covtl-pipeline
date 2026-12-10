@@ -190,7 +190,11 @@ def normalize_consonant_key(key: str) -> str:
     """Normalizes a consonant key to its canonical form.
 
     Voiceless consonants are resolved to their voiced
-    counterpart (same place of articulation, same tract target).
+    counterpart (same place of articulation, hence the same
+    tract *target*; the voiced and voiceless realizations still
+    differ at the engine level through the glottal envelope and
+    the VOT transition — probe11, ba/pa JD3 max 0.15 over
+    60-130 ms on the glottal columns F0/PR/XB/XT/CA/DP/AS).
     Already-voiced consonants or special entries (g_vel,
     g_pal, nasals, etc.) are returned unchanged.
 
@@ -432,6 +436,16 @@ def project_vtl_frame(
     dict[str, float]
         COVTL tract parameter values.
     """
+    # probe7 (audit 2026-12-04): the docstring already said DEPRECATED
+    # (RISK-002) with "no live callers", yet the function stayed on the
+    # public path (pipeline.__init__ re-export) without any runtime
+    # signal. Warn once per call site so newcomers notice.
+    import warnings
+    warnings.warn(
+        'project_vtl_frame is DEPRECATED (RISK-002, static projection '
+        'path): use the polar-arc projection (core.polar.arc_B via '
+        'syltraj/trajectory) instead.',
+        DeprecationWarning, stacklevel=2)
     z = rho_v * np.exp(1j * theta_v)
     out = project_covtl(z)
 
