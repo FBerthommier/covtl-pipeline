@@ -18,7 +18,42 @@ VTL(t) = B(t) + E_source(t) + E_ortho(t)
 |---|---|---|---|
 | `B(t)` | **Berthommier polar core** — phonetic targets in polar coordinates (rho, theta), arcs, superposition | 15 COVTL tract params | `core/polar.py`, `core/projection.py`, `core/syltraj.py`, `core/trajectory.py` |
 | `E_source(t)` | tag-driven extension: amplitude envelope E, voicing V, velum VO/VS, glottis trajectory (11 params), F0 | VO (1) + 11 glottis | `core/tag_system.py`, `core/amplitude_envelope.py`, `core/enveloppe.py`, `core/glottal_source.py`, `core/pulmonary_effort.py`, `core/timers.py`, `core/prosody_source.py` |
-| `E_ortho(t)` | orthogonal branch: TS3 tongue-side shape + speaker-derived VS | TS3 (additive), VS (priority) | `core/orthogonal_params.py`, `core/speaker_jd.py` |
+| `E_ortho(t)` | orthogonal branch: tongue-side TS channels (policy-dependent — see §0bis) + speaker-derived VS | TS3+TS2 (policy), VS (priority) | `core/orthogonal_params.py`, `core/syltraj.py`, `core/speaker_jd.py` |
+
+### 0bis. The `ts_activation` policy for the tongue-side channels (2026-12-09)
+
+The three lateral channels TS1/TS2/TS3 (tract columns 16-18) are
+governed by one flag, resolved explicit argument >
+`VTL_SYNTH_TS_ACTIVATION` env var > `'legacy'`
+(`core/constants.py: resolve_ts_activation`):
+
+- **`legacy` (default)** — status quo, bit-identical to the shipped
+  1.2.4 signal: TSx ride the polar COVTL core, plus the additive
+  `TS3_ortho` contextual override (`ARTIC_TYPE_TO_TS3`) applied by
+  `assemble_tract` (`TS3_final = TS3_covtl + TS3_ortho`).
+- **`selector`** — one mechanism per channel: the class tuples of
+  `TS_SELECTOR_TARGETS` (c1 = class value, c0 = c2 = 0) join the
+  consonant selectors (`syltraj._selector_indices`), so the owned
+  endpoints project a context-invariant constant on the arc — TS3 =
+  ±1/0 by class (fricatives/laterals/closures), TS2 = 0.998 on
+  uvulars, TS1 never governed (vowel-only). The additive `TS3_ortho`
+  path is dead under this policy (`build_phrase_tract` gating);
+  VS_ortho stays active in every policy.
+
+Isolation: under `selector` only tract columns 17 (TS2) and 18 (TS3)
+change — TS1 (16), VS (6), TRX/TRY (14-15) stay bit-identical
+(`tests/test_ts_activation.py`). Class targets follow the reference
+engine activation study (Tables 3-4, JD3.speaker); measured plateaus
+24/27 within ±0.1 (27/27 with the documented closure-window
+correction), a-i-u invariance by construction, legacy bit-identity
+84/84 items (extensive pre-commit campaign, 2026-12-09). The
+orthogonal-branch transition ramps are nominal model constants
+(`RAMP_ORTHO_MS` = {VS: 15, VO: 40} ms, `TAU_ORTHO_MS` = {VO: 20} ms
+— historical values, Remark 4). Known legacy-path anomalies (clock
+misalignment of the additive override, labial contextual artifact)
+are documented at their exact sites in
+`core/orthogonal_params.py::get_orthogonal_trajectories`; they
+disappear by construction under `selector`.
 
 The assembly into VTL frames is `core/assemble_tract.py`
 (`AssembleTract`), orchestrated phrase by phrase by
@@ -110,10 +145,14 @@ per phrase: build_phrase_tract(...)
   │          pauses 200/320 ms by default)
   ├─ E(t):   amplitude_envelope (10 kHz -> 100 Hz) + TimedEnvelope
   │          events (voicing, VOT, velum, F0) + glottal_source
-  ├─ ortho:  orthogonal_params (TS3 context map from JD3.speaker)
+  ├─ ortho:  orthogonal_params (VS from JD shapes; TS3 additive map
+  │          only under ts_activation='legacy' — §0bis) + syltraj
+  │          selector overlay (TS2/TS3 class tuples under 'selector')
   └─ assemble_tract.assemble: 15 COVTL -> 19 VTL params (VS@6, VO@7,
-             TS3 additive, TRX/TRY auto), glottis block, corrections,
-             linear up-sampling 100 -> 400 Hz
+             TS3 policy-dependent, TRX/TRY auto — the WRITTEN .tract
+             additionally injects the effective root trace for auto-ON
+             speakers via root_auto, write path only), glottis block,
+             corrections, linear up-sampling 100 -> 400 Hz
   ▼
 .tract file (400 Hz, 19 + 11 columns, header '# sample_rate: 400')
   │  apply_f0_declination (per-phrase, +3% onset / -15% final)

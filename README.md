@@ -289,12 +289,35 @@ Engine options (COVTL model parameters) on `run`/`text-to-wav`:
 | `--tpause MS` | 200 | short inter-word pause (space) |
 | `--tpause-long MS` | 320 | long pause (end of sentence, `\|`) |
 | `-f0 HZ` | per speaker | F0 (jd3 default 102.216 Hz); a French-style declination is applied |
-| `--no-ortho` | off | disable the orthogonal branch (TS3/VS) |
+| `--no-ortho` | off | disable the orthogonal branch (legacy TS3 additive layer + VS) |
 | `--engine` | syl | trajectory engine (`syl` recommended, `legacy` = pre-syltraj) |
 | `--fps`, `--scale`, `--no-video` | 25, 2 | video rendering |
 
 Phonation modes are a Python-API feature (tag overrides on the
 converted vowel keys); the CLI stays phonetically neutral by default.
+
+Tongue-side channels (TS1/TS2/TS3) — the `ts_activation` policy
+(2026-12-09, engine main): the three lateral tongue channels are
+governed by a single configuration flag, resolved as explicit
+argument > environment variable > default:
+
+| policy | behavior |
+|---|---|
+| `legacy` (default) | status quo: TSx from the polar COVTL core + the additive `TS3_ortho` contextual override. **Bit-identical to the shipped 1.2.4 signal** (pinned by the sha256 regression baselines). |
+| `selector` | the TS channels join the consonant selectors as ordinary COVTL channels: `TS_SELECTOR_TARGETS` tuples (c1 = class value, c0 = 0, c2 = 0) project a constant class target on the consonantal arc — TS3 = +1 (fricatives/palatals/affricates), −1 (laterals), 0 (apical closures); TS2 = 0.998 (uvulars); TS1 stays vowel-only. One mechanism per channel: the additive `TS3_ortho` double-deck is disabled. |
+
+Set the policy through `VTL_SYNTH_TS_ACTIVATION=selector` (env var,
+same pattern as `VTL_SAMPA_GUARD`) or the `ts_activation` argument of
+`build_phrase_tract`. An invalid value warns and falls back to
+`legacy`. Under `selector`, only the governed TS columns (17, 18) of
+the tract vector change — every other channel stays bit-identical
+(isolation is unit-tested). The transition ramps of the orthogonal
+branch are nominal model constants (`RAMP_ORTHO_MS` = {VS: 15,
+VO: 40} ms, `TAU_ORTHO_MS` = {VO: 20} ms — historical values, cf.
+Remark 4 of the technical note). Reference: `docs/ARCHITECTURE.md`,
+`tests/test_ts_activation.py`, and the 2026-12-09 extensive
+pre-commit campaign report (24/27 class plateaus within ±0.1
+corrected 27/27, a-i-u invariance, legacy bit-identity 84/84).
 
 Note on the arc-shape constants (see `syltraj.py` and the CHANGELOG):
 the `syl` engine uses the convention ν = −1, K = 1000,

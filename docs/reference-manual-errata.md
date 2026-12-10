@@ -32,3 +32,22 @@ in this repository; corrections are recorded here and not rewritten).
    toward the schwa by a probe-tuned sin^2 bump; the two-leg waypoint
    routing remains as the fallback (`VV_RECTIFY_SELECTOR`,
    `VV_RECTIFY_STEPS`, 2026-11-26).
+4. **Tongue-side channels TS1/TS2/TS3** (sections describing the
+   lateral channels as "quasi-silent" / governed by the additive
+   `TS3_ortho` override): since 2026-12-09 the three lateral channels
+   are governed by the `ts_activation` policy — `legacy` (default,
+   the state the manual describes, bit-identical signal) or
+   `selector`, where TS3 = ±1/0 by consonant class and TS2 = 0.998 on
+   uvulars are carried by ordinary selector tuples
+   (`TS_SELECTOR_TARGETS`, c0 = 0 = canonical contextual invariance)
+   and the additive double-deck is disabled. TS1 stays vowel-only in
+   every policy. The manual's "quasi-silent" diagnosis (no selector
+   coverage, c0 < 0.05) describes the pre-campaign state exactly and
+   remains valid as the motivation; the mechanism section is
+   superseded by `docs/ARCHITECTURE.md` §0bis and
+   `tests/test_ts_activation.py`. The orthogonal-branch transition
+   ramps are nominal model constants since Remark 4 (`RAMP_ORTHO_MS`
+   = {VS: 15, VO: 40} ms, `TAU_ORTHO_MS` = {VO: 20} ms). The written
+   `.tract` columns TRX/TRY (14-15) carry the effective root trace
+   for auto-ON speakers since 2026-12-08 (write path only; the
+   assembled arrays keep the zeros — `docs/SPEAKERS.md` §7).

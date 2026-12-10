@@ -1,5 +1,28 @@
 # DOC_SYNC_LOG — Journal des modifications documentaires (2026-11-18)
 
+## Documentation sync — engine main (2026-12-09/10, TS-selector wave)
+
+Doc-only round following the extensive pre-commit campaign of
+2026-12-09 and the push of the `feat/ramp-ortho` branch to `main`
+(ts_activation policy, RAMP_ORTHO nominal constants, TRX/TRY root
+trace). **No version was bumped, no package published, no tag
+created.** All entries are additive or one-clause corrections; no
+`.py` hash changed in this round beyond the already-committed code.
+
+| File | Item | Change |
+|---|---|---|
+| `README.md` | R1 (+R3) | New section "Tongue-side channels (TS1/TS2/TS3) — the `ts_activation` policy": policy table (legacy = shipped bit-identical default; selector = class tuples, one mechanism per channel), env var `VTL_SYNTH_TS_ACTIVATION`, isolation guarantee (columns 17-18 only), nominal constants `RAMP_ORTHO_MS`/`TAU_ORTHO_MS`. |
+| `README.md` | R2 | `--no-ortho` table row: "disable the orthogonal branch (TS3/VS)" → "(legacy TS3 additive layer + VS)". |
+| `docs/ARCHITECTURE.md` | D1 | Term table `E_ortho` row: "TS3 (additive)" → policy-dependent + new §0bis documenting the flag, the selector mechanism, isolation, class plateaus, nominal ramps and the two documented legacy-path anomalies. |
+| `docs/ARCHITECTURE.md` | D2 | Per-phrase flow: ortho line split (VS always; TS3 additive under legacy only; selector overlay under 'selector'); assemble line mentions the written-file effective root trace (root_auto, write path only). |
+| `docs/reference-manual-errata.md` | D4 | Erratum #4: the manual's TS sections describe the `legacy` state exactly (kept as motivation); the mechanism is superseded by ARCHITECTURE §0bis; ramps are nominal constants; TRX/TRY written-file trace note. |
+| `README.md` / `ARCHITECTURE.md` (covtl-vtl-comparison) | G1/G2 | Dated engine-update note: the 2026-12-09 engine update (TS selectors, RAMP_ORTHO, root trace) postdates the delivered campaign artifacts; legacy = bit-identical baseline; no asset regenerated. |
+
+Deliberately deferred: `docs/manual.tex` + `.pdf` rebuild (CLI env-var
+section) — scheduled with the next release wave.
+
+---
+
 Campagne doc-only suivant l'audit de cohérence inter-documents du
 18 novembre 2026. **Aucune version n'a été modifiée, aucun paquet n'a été
 publié, aucun tag n'a été créé.** Branche : `docs/sync-audit-2026-11`.
