@@ -19,7 +19,7 @@
     "f0_default": 114.908,
     "description": "DVTD sujet 1 male (IRM DVTD, VTL reel ~20 cm) — constants v3 : phase 2 D15 + TTY natif (correctif bunching) + @ multi-criteres ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees",
     "speaker_sha256": "64ec4db032ed32b8f8a052fc00ed76676a6b8f1c57c2650dde8262924f681bbd",
-    "constants_sha256": "05230de2ae6461be26e3e5d4229117763f4b92caf0aa807542e9bd3720772c61"
+    "constants_sha256": "2badf3f11e0c69fbafb0e9d76a2cbb47bf8c1813e74a273a1e598dc78fcd0705"
   },
   "s2": {
     "speaker": "s2.speaker",
@@ -27,7 +27,7 @@
     "f0_default": 181.008,
     "description": "DVTD sujet 2 female (IRM DVTD) — constants v3 : phase 2 D15 + TTY natif (correctif bunching) + @ multi-criteres ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees",
     "speaker_sha256": "46c0b3042b584b9672fc7a7e6d2d7e53f468c079c9f955f50439bb2521c7de0b",
-    "constants_sha256": "98d63d67597b6a85029129cf75f1fb4a2c593ca077075e554e8460a9f10f1cf9"
+    "constants_sha256": "abab9c526edd1f2567d2c2867b1b25813bee5458bbe4515256266e823211857a"
   },
   "m01": {
     "speaker": "m01.speaker",
@@ -35,7 +35,7 @@
     "f0_default": 120.0,
     "description": "M01 male (ZIP officiel VTL 2.4, Option A + mapping glottal 2025) — constants v3 : phase 2 D15 + TTY natif + @ multi-criteres ; COVTL c0/c1 22/09 : TTY c1 occlusion apicale (cible in-situ (1.2, 258.75 deg)) ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees ; TTY 25/09 (c0,c1) : pointe descendue en voyelles, occlusion apicale conservee",
     "speaker_sha256": "adfd4bf1380ed4afe3c46b6d85c328831495be19b4edce060f961bd72a6cff17",
-    "constants_sha256": "cec67b528cb68fd4e73521ff2b9458293cae6363c5a9f3acf3b1873f9ec39288"
+    "constants_sha256": "817315116d888bf7ac5c2f2435a0c899f083062672f2142af8438f56fa154cf3"
   },
   "w02": {
     "speaker": "w02.speaker",
@@ -43,6 +43,6 @@
     "f0_default": 232.458,
     "description": "W02 female (ZIP officiel VTL 2.4, Option A + mapping glottal 2025) — constants v3 : phase 2 D15 + TTY natif + @ multi-criteres ; COVTL c0/c1 22/09 : TTY c1 occlusion apicale (cible in-situ (1.2, 258.75 deg)) ; triangle vocalique 23/09 : port repertoire gestuel jd3 (c0/c1/c2) + cibles jd3 recalees ; TTY 25/09 (c0,c1) : pointe descendue en voyelles, occlusion apicale conservee",
     "speaker_sha256": "fc9c369bc451d70ea0b563ec2f459f4059f5dc9f0e165443bf7231e40153b3ef",
-    "constants_sha256": "bf13052ecc6a029f02e1c4bafad7bbcfd2b5754db5f7c07550980b69ca74147c"
+    "constants_sha256": "41e51ede073c07953364d668948c430037c6fe504699aa2ebab7a335f65d5f5b"
   }
 }

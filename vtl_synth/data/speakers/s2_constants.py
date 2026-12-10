@@ -641,3 +641,42 @@ class SpeakerConfig:
             for key, value in self.preset_overrides[preset_name].items():
                 setattr(base, key, value)
         return base
+VTL_PARAM_TABLE: Dict[str, str] = {
+    'HX':  'hyoid (x)',
+    'HY':  'hyoid (y)',
+    'JX':  'jaw (x)',
+    'JA':  'jaw angle (jaw opening)',
+    'LP':  'lip protrusion',
+    'LD':  'lips distance (aperture)',
+    'VS':  'velum shape (extension)',
+    'VO':  'velum opening (nasality)',
+    'TCX': 'tongue body (dorsum), antero-posterior',
+    'TCY': 'tongue body (dorsum), vertical',
+    'TTX': 'tongue tip, antero-posterior',
+    'TTY': 'tongue tip, vertical',
+    'TBX': 'tongue base (dorso-velar), antero-posterior',
+    'TBY': 'tongue base (dorso-velar), vertical',
+    'TRX': 'tongue root, horizontal (VTL auto-driven)',
+    'TRY': 'tongue root, vertical (VTL auto-driven)',
+    'TS1': 'tongue side 1 (left channel)',
+    'TS2': 'tongue side 2 (uvular closure channel)',
+    'TS3': 'tongue side 3, posterior (lateral/fricative mode)',
+}
+
+assert set(COVTL_PARAMS) == set(CO_VTL), \
+    'CO_VTL keys must cover exactly COVTL_PARAMS'
+
+def __getattr__(name: str):
+    # probe8 (audit 2026-12-04): CO / CO_VTL live here while the polar
+    # projection identity Eq. 7 that consumes them (compute_P) lives in
+    # core.polar. A lazy re-export keeps `from constants import
+    # compute_P` working for course material without a circular import
+    # (core.polar imports this module). The canonical definition stays
+    # core.polar.compute_P.
+    if name == 'compute_P':
+        from vtl_synth.core.polar import compute_P
+        return compute_P
+    raise AttributeError(
+        f'module {__name__!r} has no attribute {name!r} '
+        f"(compute_P is lazily re-exported from core.polar)")
+
