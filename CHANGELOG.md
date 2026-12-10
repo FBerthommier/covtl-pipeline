@@ -3,7 +3,9 @@
 All notable changes to this package are documented here.
 Format: Keep a Changelog — https://keepachangelog.com/
 
-## [Unreleased — next release wave: GitHub > TestPyPI > PyPI]
+## [Unreleased]
+
+## [1.2.7] - 2026-12-11
 
 ### Fixed
 

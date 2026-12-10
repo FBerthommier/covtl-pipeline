@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "covtl"
-version = "1.2.6"
+version = "1.2.7"
 description = "The COVTL articulatory speech synthesis suite: covtl-synth engine, covtl-console web bridge, covtl-sandhi cross-word rules - one install command"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -40,9 +40,9 @@ classifiers = [
 # Pins are exact on purpose: the three releases are coherent as a chain;
 # bump this file whenever one of them moves.
 dependencies = [
-    "covtl-synth==1.2.4",
-    "covtl-console==3.1.14",
-    "covtl-sandhi==0.1.1",
+    "covtl-synth==1.2.7",
+    "covtl-console==3.1.15",
+    "covtl-sandhi==0.1.2",
 ]
 
 [project.urls]
