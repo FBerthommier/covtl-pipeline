@@ -85,7 +85,7 @@ from vtl_synth.core.build_phrase_tract import build_phrase_tract, build_batch_tr
 from vtl_synth.core.synth import (
     is_vtl_available, get_vtl_error, get_vtl_info,
     synthesize_audio, synthesize_to_wav,
-    render_tract_svg, render_tract_svgs,
+    render_tract_svg, render_tract_svg_string, render_tract_svgs,
     svgs_to_video, synthesize_video,
     get_tract_param_info, get_glottis_param_info,
     get_vowel_shape, get_glottis_shape,
@@ -169,6 +169,7 @@ __all__ = [
     'synthesize_audio',
     'synthesize_to_wav',
     'render_tract_svg',
+    'render_tract_svg_string',
     'render_tract_svgs',
     'svgs_to_video',
     'synthesize_video',
