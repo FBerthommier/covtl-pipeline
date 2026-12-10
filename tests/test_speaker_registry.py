@@ -31,7 +31,7 @@ INSTALL_TOOL = PIPE_ROOT / 'install_speaker.py'
 # blobs are the CRLF form historically generated on Windows; the former
 # renormalization attempt cca8007def7ab431... hashed an LF-normalized
 # variant that no longer exists in the repository).
-JD3_CONSTANTS_HASH_PREFIX = '84f1d9f6de2d'
+JD3_CONSTANTS_HASH_PREFIX = '431eae84acf5'
 
 
 def sha256(p) -> str:
