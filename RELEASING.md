@@ -127,7 +127,14 @@ never executed on macOS (cross-checked on Linux), no Intel build.
   content URLs); only the SHA lines change.
 
 
-## PENDING for the next release round (owner-approved, already on main)
+## SHIPPED — closed release rounds (kept for history; do NOT redo)
+
+UPDATE 2026-12-11: every item in this section SHIPPED — the schwa
+position 0.580 and polar v5 in **1.2.3** (2026-11-24), polar v6/v7 +
+VV soft rectification in **1.2.4** (2026-11-26), and the
+tongue-root trace / TS activation policy / m01 recalibration round in
+**1.2.7** (2026-12-11, published with covtl meta 1.2.7, console
+3.1.15, sandhi 0.1.2). The section is kept for archaeology only.
 
 - **Polar display fix, do not miss it**: commit `d294f51` on main  UPDATE 2026-11-25: the polar display fix itself was audited and corrected twice — final `POLAR_VERSION = 7` (commits oga/ago branchement fix + bea.ba/a.ba second audit [covtl-pipeline_oga-ago_branchement.patch, covtl-pipeline_display_v7.patch]): the consonantal branch departs from the FULL departure vowel, leg sampling uses the engine cos^2 profile (legs meet on the peak within 2.4% of the chord), and the release-leg phase sign is mirrored so the pair closes the reference lens. Ships with the same round. Accumulated in this round too: the schwa position '@' = (0.580, pi) study (audit_schwa_covtl-pipeline.pdf) — its 13-file patch is PENDING REWORK per PROMPT_SCHWA_REWORK.md (routing mandatory; display optional flag), not yet on main.
 

@@ -5,7 +5,17 @@
 (PyPI distribution **covtl-synth**; the Python module and the CLI stay
 `vtl_synth` / `vtl-synth`.)
 
-Version 1.2.1 hardens the 1.2.0 release: the **whole-phrase phonation
+Current release: **1.2.7** (2026-12-11) — the **TS activation policy**
+(`ts_activation=legacy|selector`, the selector policy resolves the
+documented TS3 anomalies by construction), the **effective tongue-root
+trace** (TRX/TRY columns of the `.tract` now carry the post-automatic
+root for the auto-ON speakers), the R4 ramp, the m01 recalibration and
+the full 5-speaker regression matrix in CI. Legacy stays the default and
+is bit-identical to the shipped 1.2.4 signal (see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §0bis and the
+[CHANGELOG](CHANGELOG.md)).
+
+Version 1.2.1 hardened the 1.2.0 release (history): the **whole-phrase phonation
 selector** (`tag_overrides={'*': {'voicing': ...}}` — one entry drives
 breathy / creaky / whisper over every segment; an explicit per-key
 entry wins), the **full-path phonation checks now collected by CI**

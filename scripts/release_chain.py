@@ -28,9 +28,9 @@ with this script (or manual dispatches).
 
 Usage:
   python release_chain.py --check \
-      --sandhi 0.1.1 --synth 1.2.2 --console 3.1.10 --covtl 1.2.3
+      --sandhi 0.1.2 --synth 1.2.7 --console 3.1.15 --covtl 1.2.7
   python release_chain.py \
-      --sandhi 0.1.2 --synth 1.2.3 --console 3.1.11 --covtl 1.2.4 \
+      --sandhi 0.1.3 --synth 1.2.8 --console 3.1.16 --covtl 1.2.8 \
       [--macos-zip COVTL-Console-macOS.zip] [--keep-covtl-org]
 """
 import argparse
@@ -52,10 +52,12 @@ REPOS = {
     "console": "FBerthommier/covtl-console",
     "pages": "FBerthommier/covtl.org",
 }
-OLD_SHAS = {  # the values currently displayed on covtl.org
-    "36e2e0223182fff2b09f4c5ac53c8a2be8370ef80fe2e72b7d98f6524155f418",
-    "32123d349027dc93df3aedf7dae1fc8f92fc42c552a040cb052d0162bbf03c33",
-    "810836e371eb9d4399a1224524e7163defe3593c5821616e7505f1233371d6f2",
+OLD_SHAS = {  # the values displayed on covtl.org (updated 2026-12-14
+    # after the sandhi 0.1.2 / synth 1.2.7 / console 3.1.15 round; the
+    # previous set 36e2e022/32123d34/810836e3 dated from the 3.1.12 era)
+    "3d99968215e37f218abbc7b56699dfdeb07a76fd2c91221f7e7500dca9af7541",
+    "e6aecfb6caa481393211821052d6e7b8f1a510d961de9b38dee018a931934c4d",
+    "190c228609442c91899e3bbcd2ba09e4dae1b1d10321ff2a43e9ffea23221237",
 }
 
 
@@ -392,9 +394,16 @@ def main():
     ap.add_argument("--synth", required=True)
     ap.add_argument("--console", required=True)
     ap.add_argument("--covtl", required=True, help="meta-package version")
-    ap.add_argument("--old-sandhi", default="0.1.1")
-    ap.add_argument("--old-synth", default="1.2.2")
-    ap.add_argument("--old-console", default="3.1.10")
+    ap.add_argument("--old-sandhi", default="0.1.2",
+                    help="currently published covtl-sandhi (0.1.2 since "
+                         "2026-12-11; was 0.1.1)")
+    ap.add_argument("--old-synth", default="1.2.7",
+                    help="currently published covtl-synth (1.2.7 since "
+                         "2026-12-11; 1.2.5/1.2.6 never existed — meta-only "
+                         "numbers)")
+    ap.add_argument("--old-console", default="3.1.15",
+                    help="currently published covtl-console (3.1.15 since "
+                         "2026-12-11)")
     ap.add_argument("--macos-zip", help="prebuilt macOS zip (PUBLISH-CHECKLIST)")
     ap.add_argument("--console-sha", help="full 40-char commit SHA for the "
                     "macos-standalone tag target (required with --macos-zip)")
