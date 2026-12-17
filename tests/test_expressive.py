@@ -294,11 +294,6 @@ def _voiced_stats(glott400):
     return f0, voiced
 
 
-@pytest.mark.skipif(
-    not __import__('vtl_synth.core.syltraj',
-                   fromlist=['PAUSE_HOLDS']).PAUSE_HOLDS,
-    reason='patch sans-hold: the phrase-end timing changes, the final '
-           'F0 fall no longer crosses the 0.9x threshold')
 def test_apply_expressive_f0_accents_and_smoothness():
     """Measurable accents (local max > base +10 %) and smoothness
     (no jump > 5 Hz/frame between voiced frames)."""

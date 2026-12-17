@@ -535,6 +535,12 @@ def apply_expressive_f0(glott400: np.ndarray,
             decl[:ramp_len] = np.linspace(1.0, decl[ramp_len - 1], ramp_len)
 
         # --- plateau ↔ nucleus alignment ----------------------------
+        # Patch "sans hold": etat du commutateur PAUSE_HOLDS du moteur
+        # syl (True = amont ; False = plateaux de pause supprimes).
+        try:
+            from vtl_synth.core.syltraj import PAUSE_HOLDS as _PAUSE_HOLDS
+        except Exception:
+            _PAUSE_HOLDS = True
         plateaus = _plateaus_from_blocks(block_info, seg)
         keys_engine = [p[2] for p in plateaus]
         aligned = keys_engine == list(plan.nuclei)
@@ -571,15 +577,44 @@ def apply_expressive_f0(glott400: np.ndarray,
             down_count[fe:] += 1
         decl = decl * (expr.downstep ** down_count)
 
+        # Patch "sans hold" (dernier chunk): sans la queue voisée des
+        # holds, la décroissance gaussienne de la dernière bosse
+        # d'accent déborderait de la fin de l'énoncé et ferait
+        # plafonner le F0 final (bosse +20 % × chute −12 % ≈ base).
+        # Borner la dernière bosse à la fenêtre de son plateau : la
+        # montée reste dans le voisé, la décroissance est terminée au
+        # plus tard à la fin du chunk.
+        if k == K - 1 and not _PAUSE_HOLDS and plateaus and accents:
+            p0b, p1b, _ = plateaus[accents[-1][0]]
+            s_b = max(0, min(L - 1, int((p0b - seg[0]) * _SR_STEP)))
+            if L > s_b + 1:
+                bumps[s_b:] *= np.linspace(1.0, 0.0, L - s_b)
+
         # --- nuclear fall (last chunk) -------------------------
         nuclear_mult = np.ones(L)
         if k == K - 1 and accents:
             p0, p1, _ = plateaus[accents[-1][0]]
             c_nuc = int((p0 - seg[0] + 0.35 * (p1 - p0)) * _SR_STEP)
             c_nuc = max(0, min(L - 1, c_nuc))
-            if e400 > s400 + c_nuc:
+            # Patch "sans hold": sans les plateaux de decay/attack, le
+            # dernier contenu voisé du chunk SE TERMINE au dernier
+            # plateau vocalique (plus de queue voisée après lui).  La
+            # chute nucléaire est alors réancrée sur le plateau lui-même
+            # (début p0 -> fin p1) pour que la profondeur nominale
+            # (nuclear_fall_factor) soit atteinte DANS le voisé.
+            # L'amont (True) garde l'horizon fin-de-chunk historique
+            # (départ à 35 % du plateau, fin à la fin du chunk).
+            if _PAUSE_HOLDS:
+                fall_start, fall_end = c_nuc, L
+            else:
+                fall_start = max(0, min(c_nuc,
+                                        int((p0 - seg[0]) * _SR_STEP)))
+                fall_end = min(L, max(fall_start + 2,
+                                      int((p1 - seg[0]) * _SR_STEP)))
+            if e400 > s400 + fall_start:
                 s_term = np.clip(
-                    (np.arange(L) - c_nuc) / max(1, L - c_nuc), 0.0, 1.0)
+                    (np.arange(L) - fall_start) / max(1, fall_end - fall_start),
+                    0.0, 1.0)
                 nuclear_mult = 1.0 - (1.0 - expr.nuclear_fall_factor) * s_term
 
         f0 = f0_base * decl * (1.0 + bumps) * nuclear_mult
