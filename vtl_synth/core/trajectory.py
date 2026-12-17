@@ -127,12 +127,21 @@ def _amp(condition: bool) -> float:
 # Reco 5 -- Composite helpers for repeated handler sequences
 # =============================================================================
 
+# ── Patch "sans hold" (voie A / legacy) ───────────────────────────────────
+# Les plateaux d'attack/decay empiles de part et d'autre des pauses
+# (T_cons trames a la cible de depart/arrivee) allongent l'enonce sans
+# changer aucune cible ; PASSER A False les supprime (Pval, block_info et
+# enveloppe restent alignes car helper et BlockInfo sont gathes ensemble).
+# True restaure le comportement amont.
+PAUSE_HOLDS = False
+
+
 def _append_decay_block(blocks: list[np.ndarray],
                          block_info: list[BlockInfo],
                          pt: list[float], D: int,
                          pre_amp: float) -> None:
     """Append a decay plateau + block_info if *pre_amp* is significant."""
-    if D > 0 and pre_amp > 0.01:
+    if PAUSE_HOLDS and D > 0 and pre_amp > 0.01:
         _append_plateau(blocks, pt, D)
         block_info.append(BlockInfo(n_steps=D, kind="decay", pre_amp=pre_amp))
 
@@ -142,7 +151,7 @@ def _append_attack_block(blocks: list[np.ndarray],
                           pt: list[float], D: int,
                           post_amp: float) -> None:
     """Append an attack plateau + block_info if *post_amp* is significant."""
-    if D > 0 and post_amp > 0.01:
+    if PAUSE_HOLDS and D > 0 and post_amp > 0.01:
         _append_plateau(blocks, pt, D)
         block_info.append(BlockInfo(n_steps=D, kind="attack", post_amp=post_amp))
 

@@ -885,14 +885,22 @@ def _amp(cond):
     return 1.0 if cond else 0.0
 
 
+# ── Patch "sans hold" (voie B / moteur syl, defaut) ───────────────────────
+# Symetrique de PAUSE_HOLDS dans trajectory.py (voie A) : supprime les
+# plateaux d'attack/decay autour des pauses.  Le plateau vocalique
+# (T_voy) n'est pas affecte — il constitue le noyau phonetique de la
+# voyelle et reste pilotable via t_voy.  True restaure l'amont.
+PAUSE_HOLDS = False
+
+
 def _append_decay(blocks, block_info, pt, D, pre_amp):
-    if D > 0 and pre_amp > 0.01:
+    if PAUSE_HOLDS and D > 0 and pre_amp > 0.01:
         blocks.append(np.tile(compute_P(*pt), (D, 1)))
         block_info.append(SylBlock(n_steps=D, kind='decay'))
 
 
 def _append_attack(blocks, block_info, pt, D, post_amp):
-    if D > 0 and post_amp > 0.01:
+    if PAUSE_HOLDS and D > 0 and post_amp > 0.01:
         blocks.append(np.tile(compute_P(*pt), (D, 1)))
         block_info.append(SylBlock(n_steps=D, kind='attack'))
 

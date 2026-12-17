@@ -9,7 +9,7 @@ structure the engine must produce, independently of the fine values.
 import numpy as np
 import pytest
 
-from vtl_synth.core.syltraj import build_phrase_pval
+from vtl_synth.core.syltraj import build_phrase_pval, PAUSE_HOLDS
 
 
 class TestBuildPhrasePval:
@@ -27,6 +27,9 @@ class TestBuildPhrasePval:
         pval, blocks, _, _ = build_phrase_pval(phrase)
         assert sum(b.n_steps for b in blocks) == pval.shape[0]
 
+    @pytest.mark.skipif(not PAUSE_HOLDS,
+                        reason='patch sans-hold: attack/decay holds removed '
+                               'by design, only the vowel plateau remains')
     def test_ba_has_plateau_and_arc_blocks(self):
         _, blocks, _, _ = build_phrase_pval('ba')
         kinds = {b.kind for b in blocks}
