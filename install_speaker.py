@@ -164,9 +164,9 @@ def wheel_resource() -> Path:
     p = sr.wheel_resource_path()
     if p is None:
         raise RuntimeError(
-            "Ressource wheel introuvable (vocaltractlab_cython absent ou "
-            "sans resources/JD3.speaker) — la couche audio/video ne peut pas "
-            "etre permutee.")
+            "Wheel resource not found (vocaltractlab_cython missing or "
+            "without resources/JD3.speaker) - the audio/video layer cannot "
+            "be swapped.")
     return Path(p)
 
 

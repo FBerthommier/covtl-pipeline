@@ -148,7 +148,7 @@ def test_dotted_forms_disable_the_dotted_cluster(dotted):
     ('bigbi', ('g', 'b')),
 ])
 def test_plain_forms_have_cluster(plain, cluster):
-    """Sans dot : CC = cluster tautosyllabique (règles cluster actives)."""
+    """Without dot: CC = tautosyllabic cluster (cluster rules active)."""
     nodes, _ = _nodes_of(plain)
     assert cluster in _clusters_of(nodes), (plain, _clusters_of(nodes))
 

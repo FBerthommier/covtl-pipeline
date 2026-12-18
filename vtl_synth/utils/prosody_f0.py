@@ -535,8 +535,8 @@ def apply_expressive_f0(glott400: np.ndarray,
             decl[:ramp_len] = np.linspace(1.0, decl[ramp_len - 1], ramp_len)
 
         # --- plateau ↔ nucleus alignment ----------------------------
-        # Patch "sans hold": etat du commutateur PAUSE_HOLDS du moteur
-        # syl (True = amont ; False = plateaux de pause supprimes).
+        # Without-hold mode: state of the syl engine PAUSE_HOLDS switch
+        # (True = upstream; False = pause plateaus removed).
         try:
             from vtl_synth.core.syltraj import PAUSE_HOLDS as _PAUSE_HOLDS
         except Exception:
@@ -577,13 +577,12 @@ def apply_expressive_f0(glott400: np.ndarray,
             down_count[fe:] += 1
         decl = decl * (expr.downstep ** down_count)
 
-        # Patch "sans hold" (dernier chunk): sans la queue voisée des
-        # holds, la décroissance gaussienne de la dernière bosse
-        # d'accent déborderait de la fin de l'énoncé et ferait
-        # plafonner le F0 final (bosse +20 % × chute −12 % ≈ base).
-        # Borner la dernière bosse à la fenêtre de son plateau : la
-        # montée reste dans le voisé, la décroissance est terminée au
-        # plus tard à la fin du chunk.
+        # Without-hold mode (last chunk): without the voiced tail of
+        # the holds, the Gaussian decay of the last accent bump would
+        # overflow past the phrase end and cap the final F0 (bump
+        # +20 % x fall -12 % ~ base).  Bound the last bump to its
+        # plateau window: the rise stays inside the voiced region and
+        # the decay completes at the latest at the chunk end.
         if k == K - 1 and not _PAUSE_HOLDS and plateaus and accents:
             p0b, p1b, _ = plateaus[accents[-1][0]]
             s_b = max(0, min(L - 1, int((p0b - seg[0]) * _SR_STEP)))
@@ -596,14 +595,14 @@ def apply_expressive_f0(glott400: np.ndarray,
             p0, p1, _ = plateaus[accents[-1][0]]
             c_nuc = int((p0 - seg[0] + 0.35 * (p1 - p0)) * _SR_STEP)
             c_nuc = max(0, min(L - 1, c_nuc))
-            # Patch "sans hold": sans les plateaux de decay/attack, le
-            # dernier contenu voisé du chunk SE TERMINE au dernier
-            # plateau vocalique (plus de queue voisée après lui).  La
-            # chute nucléaire est alors réancrée sur le plateau lui-même
-            # (début p0 -> fin p1) pour que la profondeur nominale
-            # (nuclear_fall_factor) soit atteinte DANS le voisé.
-            # L'amont (True) garde l'horizon fin-de-chunk historique
-            # (départ à 35 % du plateau, fin à la fin du chunk).
+            # Without-hold mode: without the decay/attack plateaus, the
+            # last voiced content of the chunk ENDS at the final vowel
+            # plateau (no voiced tail after it).  The nuclear fall is
+            # re-anchored to the plateau itself (onset p0 -> end p1) so
+            # that the nominal depth (nuclear_fall_factor) is reached
+            # WITHIN the voiced signal.  Upstream (True) keeps the
+            # historical chunk-end horizon (start at 35 % of the
+            # plateau, end at the chunk end).
             if _PAUSE_HOLDS:
                 fall_start, fall_end = c_nuc, L
             else:

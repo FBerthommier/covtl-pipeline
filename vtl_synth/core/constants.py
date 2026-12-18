@@ -314,7 +314,7 @@ TVOY_DEFAULT: float = 0.5    # Vocalic duration factor (80 ms total / 160 ms nom
 # =============================================================================
 # RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
 # =============================================================================
-# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# Note 4 (COVTL improvements technical note, section 6): the transition ramps
 # of the orthogonal branch are a NOMINAL model parameter (same discipline as
 # TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
 # function signatures and modular constants.
@@ -536,7 +536,7 @@ VOWEL_TARGETS: Dict[str, Tuple[float, float]] = {
     # columns toward these values on the direct path — no routed legs,
     # no schwa pause) and the waypoint of the two-half-arc FALLBACK
     # routing (when no rectification amplitude opens the corridor).
-    '@': (0.580, np.pi),           # schwa intérieur semi-central (ə)
+    '@': (0.580, np.pi),           # semi-central inner schwa (ə)
     'y': (0.519, 4.548),           # 260.6°
     '2': (0.396, 3.946),           # 226.1° (ø)
 }

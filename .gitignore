@@ -20,17 +20,17 @@ temp_video/
 *.tract
 *.polar
 
-# Multi-speaker machine state (recréé à l'installation : install_speaker.py)
+# Multi-speaker machine state (recreated at install time: install_speaker.py)
 vtl_synth/data/speakers/ACTIVE_SPEAKER
 .speaker_backups/
 *.bak
 
-# Exceptions : la démo polaire courte est versionnée
+# Exceptions: the short polar demo is versioned
 !examples/*.mp4
-# ainsi que les démos audio de phonation (vague 5)
+# as well as the wave-5 phonation audio demos
 !docs/demos/*.wav
-# et les paires avant/après du mode sans-hold (comparaisons versionnées)
-!examples/sans_hold/*.wav
+# and the before/after pairs of the without-hold mode (versioned comparisons)
+!examples/without_hold/*.wav
 
 # Editors / OS
 .vscode/

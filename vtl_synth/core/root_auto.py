@@ -60,7 +60,7 @@ _log = logging.getLogger(__name__)
 
 # Statuses returned by effective_root_tract()
 STATUS_APPLIED = 'auto-on: colonnes TRX/TRY effectives (VTL)'
-STATUS_OFF = 'auto-off: colonnes 0 inchangées (racine figée)'
+STATUS_OFF = 'auto-off: columns 0 unchanged (root frozen)'
 STATUS_NO_WHEEL = 'wheel VTL indisponible: colonnes 0 (legacy)'
 STATUS_MISMATCH = ('wheel != locuteur actif du registre: colonnes 0 '
                    '(legacy, coherence)')
@@ -247,7 +247,7 @@ def effective_root_tract(tract: np.ndarray) -> Tuple[np.ndarray, str]:
         # rather than writing values that contradict the XML.
         _log.warning('root_auto: la DLL signale une racine figee alors '
                      'que automatic_calc=1 (switch runtime modifie ?) — '
-                     'colonnes 0 conservées.')
+                     'columns 0 kept.')
         LAST_STATUS = STATUS_MISMATCH
         return out, STATUS_MISMATCH
 

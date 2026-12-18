@@ -885,11 +885,11 @@ def _amp(cond):
     return 1.0 if cond else 0.0
 
 
-# ── Patch "sans hold" (voie B / moteur syl, defaut) ───────────────────────
-# Symetrique de PAUSE_HOLDS dans trajectory.py (voie A) : supprime les
-# plateaux d'attack/decay autour des pauses.  Le plateau vocalique
-# (T_voy) n'est pas affecte — il constitue le noyau phonetique de la
-# voyelle et reste pilotable via t_voy.  True restaure l'amont.
+# ── Without-hold mode (path B / default 'syl' engine) ─────────────────────
+# Mirror of PAUSE_HOLDS in trajectory.py (path A): removes the
+# attack/decay plateaus around pauses.  The vowel nucleus plateau
+# (T_voy) is NOT affected - it is the phonetic core of the vowel and
+# remains controllable via t_voy.  True restores upstream.
 PAUSE_HOLDS = False
 
 

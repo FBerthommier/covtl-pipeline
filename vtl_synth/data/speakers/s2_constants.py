@@ -178,7 +178,7 @@ TVOY_DEFAULT: float = 0.5
 # =============================================================================
 # RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
 # =============================================================================
-# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# Note 4 (COVTL improvements technical note, section 6): the transition ramps
 # of the orthogonal branch are a NOMINAL model parameter (same discipline as
 # TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
 # function signatures and modular constants.
@@ -316,7 +316,7 @@ VOWEL_TARGETS: Dict[str, Tuple[float, float]] = {
     '9': (0.722, 3.105),   # 177.9°
     'y': (0.519, 4.548),   # 260.6°
     '2': (0.396, 3.946),   # 226.1°
-    '@': (0.580, np.pi),         # schwa intérieur semi-central — suit le schéma jd3 (audit 2026-11-24, ex-centroïde 0.7167)
+    '@': (0.580, np.pi),         # semi-central inner schwa - follows the jd3 scheme (audit 2026-11-24, ex-centroid 0.7167)
 }
 
 

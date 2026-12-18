@@ -28,8 +28,9 @@ class TestBuildPhrasePval:
         assert sum(b.n_steps for b in blocks) == pval.shape[0]
 
     @pytest.mark.skipif(not PAUSE_HOLDS,
-                        reason='patch sans-hold: attack/decay holds removed '
-                               'by design, only the vowel plateau remains')
+                        reason='without-hold mode: attack/decay holds '
+                               'removed by design, only the vowel plateau '
+                               'remains')
     def test_ba_has_plateau_and_arc_blocks(self):
         _, blocks, _, _ = build_phrase_pval('ba')
         kinds = {b.kind for b in blocks}

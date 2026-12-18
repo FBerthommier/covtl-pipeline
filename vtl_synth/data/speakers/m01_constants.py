@@ -178,7 +178,7 @@ TVOY_DEFAULT: float = 0.5
 # =============================================================================
 # RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
 # =============================================================================
-# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# Note 4 (COVTL improvements technical note, section 6): the transition ramps
 # of the orthogonal branch are a NOMINAL model parameter (same discipline as
 # TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
 # function signatures and modular constants.

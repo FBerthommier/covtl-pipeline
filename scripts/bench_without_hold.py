@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-"""bench_sans_hold.py - qualification bench for the sans-hold mode.
+﻿# -*- coding: utf-8 -*-
+"""bench_without_hold.py - qualification bench for the without-hold mode.
 
 Synthesizes the comparison corpus twice (PAUSE_HOLDS=True = upstream,
 False = sans-hold) via the official Pipeline, then scores nine criteria
@@ -26,7 +26,7 @@ codas re-timed) - the thresholds are set at these measured extremes,
 not beyond them.
 
 Usage (from the repo root, active speaker installed):
-    python scripts/bench_sans_hold.py
+    python scripts/bench_without_hold.py
 
 Writes nothing into the repo (synthesis runs in a scratch CWD).
 """
@@ -45,7 +45,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-os.chdir(tempfile.mkdtemp(prefix="bench_sans_hold_"))
+os.chdir(tempfile.mkdtemp(prefix="bench_without_hold_"))
 
 from vtl_synth.core import trajectory as trajA
 from vtl_synth.core import syltraj
@@ -206,3 +206,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

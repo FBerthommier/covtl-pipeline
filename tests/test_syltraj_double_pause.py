@@ -24,12 +24,12 @@ from vtl_synth.core.constants import VOWEL_TARGETS
 
 TC = TV = 16  # audit harness gesture steps
 
-# Patch "sans hold" (syltraj.PAUSE_HOLDS = False) : les plateaux de
-# decay/attack autour des pauses sont supprimes par conception, ce qui
-# change les empreintes et la structure des blocs que ces tests verifient.
+# Without-hold mode (syltraj.PAUSE_HOLDS = False): the decay/attack
+# plateaus around pauses are removed by design, which changes the
+# hashes and the block structure these tests verify.
 pytestmark = pytest.mark.skipif(
     not syltraj.PAUSE_HOLDS,
-    reason='patch sans-hold: pause decay/attack holds removed by design')
+    reason='without-hold mode: pause decay/attack holds removed by design')
 
 
 def _build(seq):

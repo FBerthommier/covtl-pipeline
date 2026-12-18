@@ -127,12 +127,13 @@ def _amp(condition: bool) -> float:
 # Reco 5 -- Composite helpers for repeated handler sequences
 # =============================================================================
 
-# ── Patch "sans hold" (voie A / legacy) ───────────────────────────────────
-# Les plateaux d'attack/decay empiles de part et d'autre des pauses
-# (T_cons trames a la cible de depart/arrivee) allongent l'enonce sans
-# changer aucune cible ; PASSER A False les supprime (Pval, block_info et
-# enveloppe restent alignes car helper et BlockInfo sont gathes ensemble).
-# True restaure le comportement amont.
+# ── Without-hold mode (path A / legacy engine) ────────────────────────────
+# The attack/decay plateaus stacked on both sides of every pause
+# (T_cons frames at the departure/arrival target) lengthen the
+# utterance without changing any target; setting this to False removes
+# them (Pval, block_info and envelope stay aligned because the helper
+# and its BlockInfo are gated together).  True restores the upstream
+# behaviour.
 PAUSE_HOLDS = False
 
 

@@ -4,27 +4,27 @@
 """
 calibrate_vowels.py
 ====================
-Calibrage automatique des cibles vocaliques (rho, theta) pour un
-locuteur VTL spécifique et une langue cible.
+Automatic calibration of the vowel targets (rho, theta) for a specific
+VTL speaker and a target language.
 
-Principe
---------
-Étant donnés :
-  1. Un speaker VTL (fichier .speaker) — définit la géométrie du tract
-  2. Une matrice COVTL (coefficients c0/c1/c2 des 15 paramètres VTL) —
-     définie dans ``constants.CO_VTL``
-  3. Un inventaire vocalique de langue (F1/F2 attendus + theta cardinal)
-     — défini dans ``language_vowel_sets.VOWEL_SETS``
+Principle
+---------
+Given:
+  1. A VTL speaker (.speaker file) - defines the vocal tract geometry
+  2. A COVTL matrix (c0/c1/c2 coefficients of the 15 VTL parameters) -
+     defined in ``constants.CO_VTL``
+  3. A language vowel inventory (expected F1/F2 + cardinal theta) -
+     defined in ``language_vowel_sets.VOWEL_SETS``
 
-Le calibreur :
-  - Mesure les extréma mécaniques /a/ /i/ /u/ du speaker en balayant
-    rho ∈ [0.3, 1.2] et en mesurant les formants via la transfer function
-    VTL + analyse LPC.
-  - Pour chaque voyelle, trouve le rho optimal (theta fixe) qui
-    minimise l'écart aux formants de référence de la langue.
-  - Calcule le schwa comme centroïde du triangle a-i-u.
-  - Retourne un dict ``{clé → (rho, theta)}`` prêt à être installé
-    dans ``constants.VOWEL_TARGETS``.
+The calibrator:
+  - Measures the mechanical extrema /a/ /i/ /u/ of the speaker by
+    sweeping rho in [0.3, 1.2] and measuring the formants through the
+    VTL transfer function + LPC analysis.
+  - For each vowel, finds the optimal rho (fixed theta) minimizing the
+    distance to the language reference formants.
+  - Computes the schwa as the centroid of the a-i-u triangle.
+  - Returns a ``{key -> (rho, theta)}`` dict ready to be installed in
+    ``constants.VOWEL_TARGETS``.
 
 Usage
 -----
@@ -37,7 +37,7 @@ Usage
         lang='fr',
         co_vtl=CO_VTL,
         covtl_to_full=COVTL_TO_FULL,
-        speaker_path=None,  # utilise le speaker VTL par défaut
+        speaker_path=None,  # uses the default VTL speaker
     )
     # targets = {'i': (0.34, 5.236), 'e': (0.85, 4.712), ...}
 

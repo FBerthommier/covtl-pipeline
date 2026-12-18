@@ -12,8 +12,11 @@ file name.
 | `speakers.pdf` / `.tex` | Multi-speaker registry: the five speakers (jd3, s1, s2, m01, w02), `install_speaker.py`, the four layers of a switch, provenance chains (DVTD construction, adaptation, Option A), defect catalogue D1–D21. |
 | `language_pack.pdf` / `.tex` | Language pack: six languages (en, fr, es, de, it, pt), `setup_lang.py` (install/setlang/calibrate/verify/restore), vowel-target calibration, per-language profiles, JD3 guard, troubleshooting. |
 | `expressive_prosody.pdf` / `.tex` | Expressive prosody option (`--expressive`): syntactic breathing, sculpted F0 contour, out-of-band stress channel, measurements, tests, interaction with speakers/languages. |
-- `PROMPT_prosodie_expressivite.md` — design specification of the expressive-prosody add-on (2026-09-15, French; historical source document referenced by PROVENANCE_PROSODY_CHUNKING.md, not a manual)
 | `polar_visualization.pdf` / `.tex` | Dynamic polar video (`--polar`): two-branch reconstruction (vocalic/consonantal), `.polar` intermediate format, dual-panel MP4, validation, demos. |
+
+`PROMPT_prosodie_expressivite.md` — design specification of the
+expressive-prosody add-on (2026-09-15, French; historical source
+document referenced by PROVENANCE_PROSODY_CHUNKING.md, not a manual).
 
 Shared developer docs at the repository root and in this folder:
 `ARCHITECTURE.md` (engine map), `CONVENTIONS.md` (coding style),
@@ -31,12 +34,12 @@ Shared developer docs at the repository root and in this folder:
   audit — the CI-visible phonation tests, the wildcard tag override,
   and the console alignment (519 green tests, 76.7 % combined, honest
   ceiling 79.0 %).
-- **Sans-hold mode** — `PAUSE_HOLDS.md`: the pause attack/decay hold
+- **Without-hold mode** — `PAUSE_HOLDS.md`: the pause attack/decay hold
   plateaus removed by default in both trajectory engines, measured
   frame deltas, quality-benchmark summary, prosody re-anchors, and the
   `PAUSE_HOLDS = True` restore path. Before/after WAV pairs under
-  `../examples/sans_hold/` (player: `index.html`); reproducible bench:
-  `../scripts/bench_sans_hold.py`.
+  `../examples/without_hold/` (player: `index.html`); reproducible bench:
+  `../scripts/bench_without_hold.py`.
 - **Engine studies** — `schwa-position-audit-EN.md`: the schwa
   position change study (audit 2026-11-24; English translation of the
   French internal audit) — sub-threshold sector of the layer-2

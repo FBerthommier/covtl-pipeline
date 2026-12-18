@@ -314,7 +314,7 @@ TVOY_DEFAULT: float = 0.5    # Vocalic duration factor (80 ms total / 160 ms nom
 # =============================================================================
 # RAMP_ORTHO — transition ramp of the orthogonal branch, per channel (ms)
 # =============================================================================
-# Remarque 4 (Point technique Améliorations COVTL, §6): the transition ramps
+# Note 4 (COVTL improvements technical note, section 6): the transition ramps
 # of the orthogonal branch are a NOMINAL model parameter (same discipline as
 # TCONS_DEFAULT / TVOY_DEFAULT above) instead of defaults scattered across
 # function signatures and modular constants.
@@ -506,29 +506,28 @@ VOWEL_TARGETS: Dict[str, Tuple[float, float]] = {
     'O': (1.000, 2.616),           # 149.9° — clamped
     '6': (0.894, 3.053),           # 174.9° (œ)
     '9': (0.722, 3.105),           # 177.9° (œ̃)
-    # '@' (schwa / e-muet) : CIBLE INTÉRIEURE semi-centrale, ρ = 0.580,
-    # θ = π (audit 2026-11-24 — remplace le centroïde polaire
-    # ρ̄ = (1.000 + 0.600 + 0.550)/3 = 0.7167 du 2026-09-04, qui plaçait
-    # le schwa près du pourtour ouvert-central /a/ : les arcs VV fermants
-    # routés via le waypoint (syltraj._vv_waypoint) balançaient alors
-    # largement vers le méridien de /a/ et « buib » (u→i) mimait
-    # « buaib » (Hausdorff = 0.283). À ρ = 0.580 (ancre acoustique :
-    # F1 620 / F2 1463 Hz mesurés vs réf. 600/1400, cf. lang_blocks) le
-    # corridor VV traverse à ouverture quasi constante (0.55 → 0.58 →
-    # 0.60 — glissade sigmoïde unique), la dissimilarité à « buaib »
-    # monte à H = 1 − ρ = 0.42 et toutes les jambes routées des 10
-    # paires fermantes restent ≥ 0.170 cm² (sonde 19 p. au repos),
-    # au-dessus du plateau /u/ (0.152). La référence du modèle COVTL
-    # place son @ ailleurs (position jugée incorrecte — bilan
-    # 2026-09-04).  Le @ sert de voyelle muette aux consonnes isolées
-    # avant pause, de CIBLE DE RECTIFICATION aux arcs VV fermants
-    # (syltraj._vv_waypoint : la rectification douce TCY/TBY de
-    # l'audit 2026-11-26 tire les colonnes hauteur-de-langue vers ces
-    # valeurs sur le trajet direct — plus de jambes routées, plus de
-    # pause sur schwa) et de waypoint à la ROUTE DE SECOURS en deux
-    # demi-arcs (quand aucune amplitude de rectification n'ouvre le
-    # corridor).
-    '@': (0.580, np.pi),           # schwa intérieur semi-central (ə)
+    # '@' (schwa / mute-e): INNER semi-central target, rho = 0.580,
+    # theta = pi (audit 2026-11-24 - replaces the polar centroid
+    # rho_bar = (1.000 + 0.600 + 0.550)/3 = 0.7167 of 2026-09-04, which
+    # placed the schwa near the open-central /a/ rim: closing VV arcs
+    # routed through the waypoint (syltraj._vv_waypoint) then swung
+    # widely toward the /a/ meridian and "buib" (u->i) mimicked
+    # "buaib" (Hausdorff = 0.283). At rho = 0.580 (acoustic anchor:
+    # measured F1 620 / F2 1463 Hz vs ref. 600/1400, cf. lang_blocks)
+    # the VV corridor crosses at near-constant aperture (0.55 -> 0.58
+    # -> 0.60 - single sigmoid glide), dissimilarity at "buaib" rises
+    # to H = 1 - rho = 0.42 and every routed leg of the 10 closing
+    # pairs stays >= 0.170 cm2 (probe 19 p. at rest), above the /u/
+    # plateau (0.152). The COVTL model reference places its @
+    # elsewhere (position judged incorrect - review 2026-09-04). The
+    # @ serves as mute vowel for isolated consonants before pause, as
+    # RECTIFICATION TARGET for closing VV arcs (syltraj._vv_waypoint:
+    # the soft TCY/TBY rectification of audit 2026-11-26 pulls the
+    # tongue-height columns toward these values on the direct path -
+    # no more routed legs, no schwa pause) and as waypoint on the
+    # two-half-arc FALLBACK ROUTE (when no rectification amplitude
+    # opens the corridor).
+    '@': (0.580, np.pi),           # semi-central inner schwa (ə)
     'y': (0.519, 4.548),           # 260.6°
     '2': (0.396, 3.946),           # 226.1° (ø)
 }

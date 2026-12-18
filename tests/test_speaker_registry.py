@@ -30,8 +30,10 @@ INSTALL_TOOL = PIPE_ROOT / 'install_speaker.py'
 # .gitattributes `vtl_synth/data/speakers/*_constants.py -text` (the
 # blobs are the CRLF form historically generated on Windows; the former
 # renormalization attempt cca8007def7ab431... hashed an LF-normalized
-# variant that no longer exists in the repository).
-JD3_CONSTANTS_HASH_PREFIX = '431eae84acf5'
+# variant that no longer exists in the repository).  2026-12-18: prefix
+# updated after the de-French pass (comment-only translation, no
+# numeric change — precedent: the 2026-11-26 @-comment hash regen).
+JD3_CONSTANTS_HASH_PREFIX = '1d6c9317525c'
 
 
 def sha256(p) -> str:

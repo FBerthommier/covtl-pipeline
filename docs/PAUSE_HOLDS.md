@@ -1,10 +1,10 @@
-# The sans-hold mode (`PAUSE_HOLDS`)
+# The without-hold mode (`PAUSE_HOLDS`)
 
-Status: **default since the sans-hold merge on `main`** (engine-level
+Status: **default since the without-hold merge on `main`** (engine-level
 constant; see *Switching back* below). Applies to BOTH trajectory
 engines. Release-chain note: the PyPI wheel / covtl.org still serve the
-pre-sans-hold 1.2.7 build until the next version bump — install from
-source (`git`) to get the sans-hold behavior today.
+pre-without-hold 1.2.7 build until the next version bump — install from
+source (`git`) to get the without-hold behavior today.
 
 ## What the holds are
 
@@ -12,8 +12,8 @@ In both trajectory engines, around every inter-word pause the builder
 stacks, on top of the pause arc itself:
 
 - a **decay plateau** — `T_cons` frames tiled at the departure target
-  (`_append_decay_block` in `trajectory.py`, voie A legacy;
-  `_append_decay` in `syltraj.py`, voie B `engine='syl'`);
+  (`_append_decay_block` in `trajectory.py`, path A legacy;
+  `_append_decay` in `syltraj.py`, path B `engine='syl'`);
 - an **attack plateau** — `T_cons` frames at the arrival target
   (appended only when the envelope amplitude is significant).
 
@@ -30,8 +30,8 @@ Each engine module owns its own constant:
 
 | Engine | Module | Constant | Gated helpers |
 |---|---|---|---|
-| voie A (legacy) | `vtl_synth/core/trajectory.py` | `PAUSE_HOLDS` | `_append_decay_block`, `_append_attack_block` |
-| voie B (`engine='syl'`, default) | `vtl_synth/core/syltraj.py` | `PAUSE_HOLDS` | `_append_decay`, `_append_attack` |
+| path A (legacy) | `vtl_synth/core/trajectory.py` | `PAUSE_HOLDS` | `_append_decay_block`, `_append_attack_block` |
+| path B (`engine='syl'`, default) | `vtl_synth/core/syltraj.py` | `PAUSE_HOLDS` | `_append_decay`, `_append_attack` |
 
 `PAUSE_HOLDS = False` (current default) removes the pause attack/decay
 plateaus; `True` restores the upstream timing bit-for-bit. The vowel
@@ -43,17 +43,17 @@ bookkeeping and envelope stay frame-aligned in both states.
 
 ## Measured effect (`dad bad`, 400 Hz tract)
 
-| Engine | upstream | sans-hold | Δ |
+| Engine | upstream | without-hold | Δ |
 |---|---:|---:|---:|
-| voie A (legacy) | 1136 frames | 1008 | **−320 ms** (−128 hold frames) |
-| voie B (syl) | 496 frames | 449 | **−118 ms** (−47 hold frames) |
+| path A (legacy) | 1136 frames | 1008 | **−320 ms** (−128 hold frames) |
+| path B (syl) | 496 frames | 449 | **−118 ms** (−47 hold frames) |
 
 Remaining stationary runs after the patch are ≤ 9 frames: arc
 zero-velocity touches and the `t_voy` vowel plateau itself.
 
-## Full-phrase durations (voie B, jd3, 44.1 kHz WAV)
+## Full-phrase durations (path B, jd3, 44.1 kHz WAV)
 
-| Phrase (SAMPA) | upstream | sans-hold | Δ |
+| Phrase (SAMPA) | upstream | without-hold | Δ |
 |---|---:|---:|---:|
 | `a i u` | 1.64 s | 1.04 s | −37 % |
 | `dad bad` | 1.76 s | 1.56 s | −11 % |
@@ -66,14 +66,14 @@ zero-velocity touches and the `t_voy` vowel plateau itself.
 | `ba da ga ba.na.na % pla stRi bas Rab` | 6.09 s | 5.29 s | −13 % |
 
 Before/after WAV pairs for all nine phrases are committed under
-[`examples/sans_hold/`](../examples/sans_hold/) with an `index.html`
-player.
+[`examples/without_hold/`](../examples/without_hold/) with an
+`index.html` player.
 
 ## Quality benchmark — what changes and what does not
 
-`scripts/bench_sans_hold.py` synthesizes the comparison corpus in both
-`PAUSE_HOLDS` states and scores nine criteria. Summary of the recorded
-run (voie B, the corpus above):
+`scripts/bench_without_hold.py` synthesizes the comparison corpus in
+both `PAUSE_HOLDS` states and scores nine criteria. Summary of the
+recorded run (path B, the corpus above):
 
 **Preserved (no artifact effects):**
 
@@ -115,7 +115,7 @@ conditional on `PAUSE_HOLDS` because they encode the upstream hold
 presence: `test_syltraj_double_pause` (module skipif),
 `test_syltraj_structure::test_ba_has_plateau_and_arc_blocks`,
 `test_expressive::test_apply_expressive_f0_accents_and_smoothness`.
-`regression_baselines.json` encodes the sans-hold state; after any
+`regression_baselines.json` encodes the without-hold state; after any
 further intentional signal change, regenerate with
 `scripts/regen_baselines.py --force`.
 
