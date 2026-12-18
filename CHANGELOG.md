@@ -5,6 +5,21 @@ Format: Keep a Changelog — https://keepachangelog.com/
 
 ## [Unreleased]
 
+### Changed
+- **Sans-hold pause timing (`PAUSE_HOLDS=False`, both engines)** — the
+  attack/decay hold plateaus around inter-word pauses are removed by
+  default in the legacy engine (`trajectory.py`) and in the `syl`
+  engine (`syltraj.py`); the vowel nucleus plateau (`t_voy`) is
+  untouched.  Intentional audible change: regression baselines
+  regenerated (`--force`); 3 structural tests made conditional on
+  `PAUSE_HOLDS`; prosody re-anchors added so the phrase-final nuclear
+  fall completes inside the voiced signal.  Measured on `dad bad`:
+  voie A −320 ms, voie B −118 ms; full phrase table, quality benchmark
+  (DTW spectral distance ≤ 1.0 dB, no clicks; median voiced F0 +5–7 %
+  documented) and 9 before/after WAV pairs under `examples/sans_hold/`.
+  Full write-up: `docs/PAUSE_HOLDS.md`.  Set `PAUSE_HOLDS = True` in
+  BOTH modules + regenerate baselines to restore upstream.
+
 ## [1.2.7] - 2026-12-11
 
 ### Fixed

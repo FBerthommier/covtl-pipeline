@@ -29,6 +29,8 @@ vtl_synth/data/speakers/ACTIVE_SPEAKER
 !examples/*.mp4
 # ainsi que les démos audio de phonation (vague 5)
 !docs/demos/*.wav
+# et les paires avant/après du mode sans-hold (comparaisons versionnées)
+!examples/sans_hold/*.wav
 
 # Editors / OS
 .vscode/

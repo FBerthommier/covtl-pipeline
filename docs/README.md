@@ -31,6 +31,12 @@ Shared developer docs at the repository root and in this folder:
   audit — the CI-visible phonation tests, the wildcard tag override,
   and the console alignment (519 green tests, 76.7 % combined, honest
   ceiling 79.0 %).
+- **Sans-hold mode** — `PAUSE_HOLDS.md`: the pause attack/decay hold
+  plateaus removed by default in both trajectory engines, measured
+  frame deltas, quality-benchmark summary, prosody re-anchors, and the
+  `PAUSE_HOLDS = True` restore path. Before/after WAV pairs under
+  `../examples/sans_hold/` (player: `index.html`); reproducible bench:
+  `../scripts/bench_sans_hold.py`.
 - **Engine studies** — `schwa-position-audit-EN.md`: the schwa
   position change study (audit 2026-11-24; English translation of the
   French internal audit) — sub-threshold sector of the layer-2
