@@ -125,3 +125,29 @@ Set `PAUSE_HOLDS = True` in **both** `vtl_synth/core/trajectory.py`
 and `vtl_synth/core/syltraj.py`, then regenerate the baselines
 (`scripts/regen_baselines.py --force`) — the pre-merge baselines and
 the unconditional test variants are the upstream state.
+
+## Ecosystem: covtl-console and the release hold
+
+`covtl-console` (GUI) runs the engine through **its own frozen
+copies** — the pip-installed `vtl_synth` (1.1.0) and the PyInstaller
+bundle's `covtl_synth` 1.2.4 (`COVTL-Console-Windows-x64`), each
+shipping its own paired `data/speakers/registry.json`. Verified on
+2026-12-18: **no `PAUSE_HOLDS`** exists in either console engine copy,
+and the console does not import the git repositories — therefore the
+without-hold merge on `main` has **no effect on covtl-console today**.
+
+At release time (version bump + build + PyPI), the interaction must be
+planned rather than assumed absent:
+
+1. a console build against the new `covtl_synth` wheel will ship the
+   without-hold synthesis behaviour;
+2. it MUST bundle the **paired** `registry.json` (the one committed
+   with the new wheel — hashes of the five constants files were
+   regenerated in the without-hold pass; shipping an old registry
+   with a new engine fails the registry hash checks);
+3. the console's own embedded demos/videos, if any, were rendered
+   with the pre-hold timing — re-render for visual consistency.
+
+Until step 2-4 of the release chain runs, `covtl-console` installs
+and the published wheel stay in the pre-hold world: no interaction,
+by construction (version pinning).
