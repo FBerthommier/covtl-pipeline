@@ -62,7 +62,7 @@ def _restore(original_constants: bytes,
         sr.ACTIVE_MARKER.write_text(original_marker, encoding='ascii')
 
 
-def _run_for(speaker: str, regen: bool) -> int:
+def _run_for(speaker: str, regen: bool, force: bool = False) -> int:
     """One speaker: swap → subprocess (pytest or regen) → restore."""
     original_constants = CONSTANTS.read_bytes()
     original_marker = (sr.ACTIVE_MARKER.read_text(encoding='ascii').strip()
@@ -72,6 +72,8 @@ def _run_for(speaker: str, regen: bool) -> int:
         if regen:
             cmd = [sys.executable,
                    str(REPO_ROOT / 'scripts' / 'regen_baselines.py')]
+            if force:
+                cmd.append('--force')
         else:
             cmd = [sys.executable, '-m', 'pytest', '-q', '--no-header',
                    str(REPO_ROOT / 'tests' / 'test_regression_baselines.py')]
@@ -91,6 +93,10 @@ def main() -> int:
                     help='restrict to one speaker (default: all)')
     ap.add_argument('--regen', action='store_true',
                     help='regenerate the baselines instead of testing')
+    ap.add_argument('--force', action='store_true',
+                    help='pass --force to regen_baselines.py (accept an '
+                         'INTENTIONAL signal drift, e.g. after the '
+                         'without-hold mode merge)')
     ap.add_argument('--list', action='store_true',
                     help='show registered speakers and baseline files')
     args = ap.parse_args()
@@ -108,7 +114,8 @@ def main() -> int:
             ap.error(f'unknown speaker {args.speaker!r}: {speakers}')
         speakers = [args.speaker]
 
-    failures = [s for s in speakers if _run_for(s, args.regen) != 0]
+    failures = [s for s in speakers
+                if _run_for(s, args.regen, force=args.force) != 0]
     if failures:
         print(f'FAILED speakers: {failures}')
         return 1
